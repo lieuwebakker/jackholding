@@ -1,0 +1,144 @@
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { createRequire } from 'module';
+import { existsSync } from 'fs';
+import { builtinModules } from 'module';
+import { resolve } from 'path';
+import { fileURLToPath } from 'url';
+
+const root = fileURLToPath(new URL('.', import.meta.url));
+/** Sibling layout: wwwdevelop/sites/jackholding next to wwwdevelop/sites/i3v2-bots */
+const packages = resolve(root, '../i3v2-bots/packages');
+const requireFromHost = createRequire(resolve(root, 'package.json'));
+const builtins = new Set([
+  ...builtinModules,
+  ...builtinModules.map((m) => `node:${m}`),
+]);
+
+function packageNameOf(id) {
+  if (!id || id.startsWith('.') || id.startsWith('/') || id.startsWith('\0')) return null;
+  if (id.startsWith('@')) {
+    const parts = id.split('/');
+    return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : null;
+  }
+  return id.split('/')[0];
+}
+
+function resolvePackageEntry(name, subpath = 'index.js') {
+  const fromSibling = resolve(packages, name, subpath);
+  if (existsSync(fromSibling)) return fromSibling;
+  const fromNm = resolve(root, 'node_modules', name, subpath);
+  if (existsSync(fromNm)) return fromNm;
+  return fromSibling;
+}
+
+/**
+ * Linked packages live under ../i3v2-bots/packages; bare imports from those files
+ * must resolve against this site's node_modules (peers are not nested).
+ */
+function resolveHostNodeModules() {
+  return {
+    name: 'resolve-host-node-modules',
+    enforce: 'pre',
+    resolveId(id) {
+      if (!id || id.startsWith('\0') || id.startsWith('.') || id.startsWith('/') || id.includes('\0')) {
+        return null;
+      }
+      if (builtins.has(id) || id.startsWith('node:')) return null;
+      if (id.includes('://') || id.startsWith('@/')) return null;
+
+      const pkg = packageNameOf(id);
+      if (!pkg) return null;
+      if (pkg === 'axios' || pkg === 'vue' || pkg === '@inertiajs/vue3') return null;
+      if (pkg.startsWith('panadero-')) return null;
+
+      const pkgDir = resolve(root, 'node_modules', pkg);
+      if (!existsSync(pkgDir)) return null;
+
+      try {
+        return requireFromHost.resolve(id);
+      } catch {
+        return null;
+      }
+    },
+  };
+}
+
+function shimMissingDatatableUtils() {
+  const shims = {
+    'statusBadgeClasses.js': resolve(root, 'src/shims/datatable/statusBadgeClasses.js'),
+    'moduleHeader.js': resolve(root, 'src/shims/datatable/moduleHeader.js'),
+  };
+  return {
+    name: 'shim-missing-datatable-utils',
+    enforce: 'pre',
+    resolveId(id, importer) {
+      if (!importer) return null;
+      if (!importer.includes('panadero-datatable')) return null;
+      const base = id.split('/').pop();
+      if (shims[base]) return shims[base];
+      return null;
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [
+    vue({
+      template: {
+        transformAssetUrls: {
+          includeAbsolute: false,
+        },
+      },
+    }),
+    resolveHostNodeModules(),
+    shimMissingDatatableUtils(),
+  ],
+  resolve: {
+    alias: {
+      vue: resolve(root, 'node_modules/vue'),
+      axios: resolve(root, 'node_modules/axios/index.js'),
+      '@inertiajs/vue3': resolve(root, 'src/shims/inertia-vue3.js'),
+      '@/stores/settings': resolve(root, 'src/shims/stores/settings.js'),
+      '@/utils/validators': resolve(root, 'src/shims/utils/validators.js'),
+      'panadero-roster': resolvePackageEntry('panadero-roster', 'index.js'),
+      'panadero-shared-components-pkg': resolvePackageEntry('panadero-shared-components', 'index.js'),
+      'panadero-shared-components': resolve(root, 'src/shims/panadero-shared-components.js'),
+      'panadero-shared-styling': resolvePackageEntry('panadero-shared-styling', 'index.js'),
+      'panadero-datatable': resolvePackageEntry('panadero-datatable', 'index.js'),
+      'panadero-filters': resolvePackageEntry('panadero-filters', 'src/index.js'),
+    },
+    dedupe: ['vue', 'pinia', '@headlessui/vue', 'axios'],
+    conditions: ['import', 'module', 'browser', 'default'],
+  },
+  server: {
+    port: 5174,
+    host: 'localhost',
+    fs: {
+      allow: [root, packages, resolve(root, 'node_modules')],
+    },
+  },
+  build: {
+    chunkSizeWarningLimit: 5000,
+    minify: 'esbuild',
+    commonjsOptions: {
+      transformMixedEsModules: true,
+    },
+  },
+  optimizeDeps: {
+    include: [
+      'vue',
+      'vue-router',
+      '@headlessui/vue',
+      'axios',
+      'pinia',
+    ],
+    exclude: [
+      'panadero-roster',
+      'panadero-shared-components',
+      'panadero-shared-styling',
+      'panadero-datatable',
+      'panadero-filters',
+    ],
+  },
+});

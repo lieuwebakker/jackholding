@@ -1,0 +1,10 @@
+{
+  "_comment": "Ship pins — copy these dependency entries into package.json when not using sibling file: links. Tags from i3v2-bots packages/shared-packages.json.",
+  "dependencies": {
+    "panadero-datatable": "github:Panadero-Services/panadero-datatable#v1.2.0",
+    "panadero-filters": "file:../i3v2-bots/packages/panadero-filters",
+    "panadero-roster": "github:Panadero-Services/panadero-roster#v0.5.103",
+    "panadero-shared-components": "github:Panadero-Services/panadero-shared-components#v1.2.17",
+    "panadero-shared-styling": "github:Panadero-Services/panadero-shared-styling#v1.1.10"
+  }
+}
