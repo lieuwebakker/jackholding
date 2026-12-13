@@ -49,8 +49,15 @@ function resolveHostNodeModules() {
 
       const pkg = packageNameOf(id);
       if (!pkg) return null;
-      // Leave to resolve.alias / Vite ESM (createRequire picks CJS index.js)
-      if (pkg === 'axios' || pkg === 'vue' || pkg === 'pinia' || pkg === 'vue-demi' || pkg === '@inertiajs/vue3') {
+      // Leave to resolve.alias / Vite ESM (createRequire picks CJS → no named exports)
+      if (
+        pkg === 'axios'
+        || pkg === 'vue'
+        || pkg === 'pinia'
+        || pkg === 'vue-demi'
+        || pkg === '@headlessui/vue'
+        || pkg === '@inertiajs/vue3'
+      ) {
         return null;
       }
       if (pkg.startsWith('panadero-')) return null;
@@ -100,8 +107,9 @@ export default defineConfig({
   resolve: {
     alias: {
       vue: resolve(root, 'node_modules/vue'),
-      // Force ESM — CJS index.js has no named export storeToRefs
+      // Force ESM — CJS builds break named imports (storeToRefs, Dialog, …)
       pinia: resolve(root, 'node_modules/pinia/dist/pinia.mjs'),
+      '@headlessui/vue': resolve(root, 'node_modules/@headlessui/vue/dist/headlessui.esm.js'),
       axios: resolve(root, 'node_modules/axios/index.js'),
       '@inertiajs/vue3': resolve(root, 'src/shims/inertia-vue3.js'),
       '@/stores/settings': resolve(root, 'src/shims/stores/settings.js'),
