@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { createRequire } from 'module';
 import { existsSync } from 'fs';
 import { builtinModules } from 'module';
 import { resolve } from 'path';
@@ -9,7 +8,7 @@ import { fileURLToPath } from 'url';
 const root = fileURLToPath(new URL('.', import.meta.url));
 /** Sibling layout: wwwdevelop/sites/jackholding next to wwwdevelop/sites/i3v2-bots */
 const packages = resolve(root, '../i3v2-bots/packages');
-const requireFromHost = createRequire(resolve(root, 'package.json'));
+const hostImporter = resolve(root, 'index.html');
 const builtins = new Set([
   ...builtinModules,
   ...builtinModules.map((m) => `node:${m}`),
@@ -35,12 +34,14 @@ function resolvePackageEntry(name, subpath = 'index.js') {
 /**
  * Linked packages live under ../i3v2-bots/packages; bare imports from those files
  * must resolve against this site's node_modules (peers are not nested).
+ *
+ * Use Vite's own resolver (ESM / package exports) — never createRequire (CJS).
  */
 function resolveHostNodeModules() {
   return {
     name: 'resolve-host-node-modules',
     enforce: 'pre',
-    resolveId(id) {
+    async resolveId(id, importer, options) {
       if (!id || id.startsWith('\0') || id.startsWith('.') || id.startsWith('/') || id.includes('\0')) {
         return null;
       }
@@ -49,27 +50,18 @@ function resolveHostNodeModules() {
 
       const pkg = packageNameOf(id);
       if (!pkg) return null;
-      // Leave to resolve.alias / Vite ESM (createRequire picks CJS → no named exports)
-      if (
-        pkg === 'axios'
-        || pkg === 'vue'
-        || pkg === 'pinia'
-        || pkg === 'vue-demi'
-        || pkg === '@headlessui/vue'
-        || pkg === '@inertiajs/vue3'
-      ) {
+      if (pkg.startsWith('panadero-')) return null;
+
+      // Only re-root when the importer is outside this host (linked package source)
+      if (importer && (importer.startsWith(root) || importer.includes('/node_modules/'))) {
         return null;
       }
-      if (pkg.startsWith('panadero-')) return null;
+      if (!importer) return null;
 
       const pkgDir = resolve(root, 'node_modules', pkg);
       if (!existsSync(pkgDir)) return null;
 
-      try {
-        return requireFromHost.resolve(id);
-      } catch {
-        return null;
-      }
+      return this.resolve(id, hostImporter, { ...options, skipSelf: true });
     },
   };
 }
@@ -106,9 +98,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      vue: resolve(root, 'node_modules/vue'),
-      // Force ESM — CJS builds break named imports (storeToRefs, Dialog, …)
+      vue: resolve(root, 'node_modules/vue/dist/vue.esm-bundler.js'),
       pinia: resolve(root, 'node_modules/pinia/dist/pinia.mjs'),
+      'vue-router': resolve(root, 'node_modules/vue-router/dist/vue-router.mjs'),
       '@headlessui/vue': resolve(root, 'node_modules/@headlessui/vue/dist/headlessui.esm.js'),
       axios: resolve(root, 'node_modules/axios/index.js'),
       '@inertiajs/vue3': resolve(root, 'src/shims/inertia-vue3.js'),
@@ -121,12 +113,13 @@ export default defineConfig({
       'panadero-datatable': resolvePackageEntry('panadero-datatable', 'index.js'),
       'panadero-filters': resolvePackageEntry('panadero-filters', 'src/index.js'),
     },
-    dedupe: ['vue', 'pinia', '@headlessui/vue', 'axios'],
+    dedupe: ['vue', 'pinia', 'vue-router', '@headlessui/vue', 'axios'],
     conditions: ['import', 'module', 'browser', 'default'],
   },
   server: {
     port: 5174,
     host: 'localhost',
+    strictPort: false,
     fs: {
       allow: [root, packages, resolve(root, 'node_modules')],
     },
