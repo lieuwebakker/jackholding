@@ -106,11 +106,7 @@ function onFontInput(event) {
                 isActive(item) ? 'is-active' : '',
               ]"
               :title="collapsed ? item.label : undefined"
-              :style="
-                isActive(item)
-                  ? { background: 'var(--jh-active)', color: 'var(--jh-text)' }
-                  : { color: 'var(--jh-muted)' }
-              "
+              :style="{ color: isActive(item) ? 'var(--jh-text)' : 'var(--jh-muted)' }"
               @click="go(item)"
             >
               <i

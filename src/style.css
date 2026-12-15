@@ -70,8 +70,20 @@ body {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.35;
+  background: transparent;
+}
+
+.jh-nav-item:hover {
+  background: var(--jh-active);
+  color: var(--jh-text);
 }
 
 .jh-nav-item.is-active {
   font-weight: 500;
+  color: var(--jh-text);
+  background: transparent;
+}
+
+.jh-nav-item.is-active:hover {
+  background: var(--jh-active);
 }
