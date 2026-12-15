@@ -10,20 +10,31 @@ wwwdevelop/sites/
   jackholding/   ← this host
 ```
 
-## Run
+## Local test (Mac) — default
+
+Cloud agents push to GitHub. On your Mac:
 
 ```bash
 cd wwwdevelop/sites/jackholding
+npm run local
+```
+
+→ pulls the branch in `.local-branch` → http://localhost:5174/ (Overview) · `/roster`
+
+Details: [`docs/LOCAL.md`](docs/LOCAL.md).
+
+## Dev without pull
+
+```bash
 npm install
 npm run dev
 ```
-
-→ http://localhost:5174/ (Overview) · `/roster` for the module
 
 Bring-up deps: `file:../i3v2-bots/packages/...` (Node 22+; Chrome/Edge for folder sync).  
 Ship pins: `package.ship.json`.
 
 ## Docs
 
+- `docs/LOCAL.md` — pull + test flow
 - `docs/FASE0.md`
 - `docs/PERSIST.md`
