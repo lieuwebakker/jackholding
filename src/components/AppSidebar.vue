@@ -32,19 +32,33 @@ const search = defineModel('search', { type: String, default: '' });
 
 const collapsed = computed(() => shellStore.collapsed);
 const activePath = computed(() => route.path);
+const activeHash = computed(() => (route.hash || '').replace(/^#/, ''));
 
 function isActive(item) {
   if (item.to === '/') return activePath.value === '/';
-  return activePath.value === item.to || activePath.value.startsWith(`${item.to}/`);
+  if (activePath.value !== item.to && !activePath.value.startsWith(`${item.to}/`)) {
+    return false;
+  }
+  // Hash items (Preferences / Seed data) only when that hash matches
+  if (item.hash) return activeHash.value === item.hash;
+  // Product route (Roster): active only without a management hash
+  return !activeHash.value;
 }
 
 function go(item) {
-  router.push({ path: item.to, hash: item.hash ? `#${item.hash}` : undefined });
+  router.push({ path: item.to, hash: item.hash ? `#${item.hash}` : '' });
 }
 
 function onFontInput(event) {
   setFontSize(event.target.value);
 }
+
+const fontRangePct = computed(() => {
+  const min = 10;
+  const max = 16;
+  const n = Number(settingsStore.fontSize);
+  return `${Math.round(((n - min) / (max - min)) * 100)}%`;
+});
 </script>
 
 <template>
@@ -139,7 +153,8 @@ function onFontInput(event) {
             max="16"
             step="1"
             :value="settingsStore.fontSize"
-            class="w-full accent-blue-500"
+            class="jh-font-range"
+            :style="{ '--jh-font-pct': fontRangePct }"
             @input="onFontInput"
           />
           <button
