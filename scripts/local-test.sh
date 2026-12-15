@@ -85,6 +85,15 @@ checkout_branch() {
     cd "$dir"
     echo "→ [$label] fetch $REMOTE"
     git fetch "$REMOTE" --prune
+
+    # Dirty tree blocks checkout — stash so local test can proceed
+    if ! git diff --quiet || ! git diff --cached --quiet || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+      local stamp
+      stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+      echo "→ [$label] stash local changes (jackholding-local-test-$stamp)"
+      git stash push -u -m "jackholding-local-test-$stamp" || true
+    fi
+
     echo "→ [$label] checkout $branch"
     if git show-ref --verify --quiet "refs/heads/$branch"; then
       git checkout "$branch"
@@ -92,7 +101,6 @@ checkout_branch() {
     elif git show-ref --verify --quiet "refs/remotes/$REMOTE/$branch"; then
       git checkout -B "$branch" "$REMOTE/$branch"
     else
-      # branch may exist only on remote after fetch
       if git ls-remote --exit-code --heads "$REMOTE" "$branch" >/dev/null 2>&1; then
         git fetch "$REMOTE" "$branch"
         git checkout -B "$branch" "$REMOTE/$branch"
