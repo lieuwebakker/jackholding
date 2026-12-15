@@ -12,14 +12,13 @@ wwwdevelop/sites/
 
 ## Local test (Mac) — default
 
-Cloud agents push to GitHub. On your Mac:
+Cloud agents push to GitHub. From your **jackholding** folder (sibling of `i3v2-bots`):
 
 ```bash
-cd wwwdevelop/sites/jackholding
 npm run local
 ```
 
-→ pulls the branch in `.local-branch` → http://localhost:5174/ (Overview) · `/roster`
+→ pulls `.local-branch` (host) + `.local-packages-branch` (`../i3v2-bots`) → http://localhost:5174/
 
 Details: [`docs/LOCAL.md`](docs/LOCAL.md).
 
