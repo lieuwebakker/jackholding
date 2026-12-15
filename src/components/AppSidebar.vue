@@ -50,35 +50,36 @@ function onFontInput(event) {
 <template>
   <aside
     class="jh-shell relative flex h-screen shrink-0 flex-col border-r transition-[width] duration-200 ease-out"
-    :class="collapsed ? 'w-[64px]' : 'w-[232px]'"
+    :class="collapsed ? 'w-[64px]' : 'w-[240px]'"
     :style="{
       background: 'var(--jh-sidebar)',
       borderColor: 'var(--jh-border)',
       color: 'var(--jh-text)',
     }"
   >
-    <div class="flex items-center gap-1 px-2 pt-2.5" :class="collapsed ? 'justify-center' : 'px-2.5'">
+    <div class="flex items-center gap-1.5 px-2.5 pt-3" :class="collapsed ? 'justify-center px-2' : ''">
       <label v-if="!collapsed" class="relative block min-w-0 flex-1">
         <i
-          class="fas fa-magnifying-glass pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px]"
-          :style="{ color: 'var(--jh-muted)' }"
+          class="fas fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px]"
+          :style="{ color: 'var(--jh-label)' }"
         />
         <input
           v-model="search"
           type="search"
           placeholder="Search"
-          class="w-full rounded-lg border-0 py-1.5 pl-8 pr-2 outline-none ring-1 focus:ring-2"
+          class="w-full rounded-xl border-0 py-2.5 pl-9 pr-3 outline-none ring-1 focus:ring-2"
           :style="{
             background: 'var(--jh-surface-2)',
             color: 'var(--jh-text)',
+            fontWeight: 400,
             '--tw-ring-color': 'var(--jh-border)',
           }"
         />
       </label>
       <button
         type="button"
-        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors"
-        :style="{ color: 'var(--jh-muted)' }"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors"
+        :style="{ color: 'var(--jh-label)' }"
         :title="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
         :aria-expanded="!collapsed"
         @click="toggleSidebarCollapsed"
@@ -87,12 +88,11 @@ function onFontInput(event) {
       </button>
     </div>
 
-    <nav class="mt-3 flex-1 space-y-3.5 overflow-y-auto px-1.5 pb-3">
+    <nav class="mt-4 flex-1 space-y-4 overflow-y-auto px-2 pb-3">
       <div v-for="group in navGroups" :key="group.id">
         <p
           v-if="group.label && !collapsed"
-          class="mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.06em]"
-          :style="{ color: 'var(--jh-muted)' }"
+          class="jh-nav-label mb-1.5 px-3"
         >
           {{ group.label }}
         </p>
@@ -100,8 +100,11 @@ function onFontInput(event) {
           <li v-for="item in group.items" :key="item.id">
             <button
               type="button"
-              class="flex w-full items-center rounded-lg text-left transition-colors"
-              :class="collapsed ? 'justify-center px-0 py-2' : 'gap-2 px-2.5 py-1.5'"
+              class="jh-nav-item flex w-full items-center rounded-xl text-left transition-colors"
+              :class="[
+                collapsed ? 'justify-center px-0 py-2.5' : 'gap-2.5 px-3 py-2',
+                isActive(item) ? 'is-active' : '',
+              ]"
               :title="collapsed ? item.label : undefined"
               :style="
                 isActive(item)
@@ -110,27 +113,26 @@ function onFontInput(event) {
               "
               @click="go(item)"
             >
-              <i :class="[item.icon, 'w-3.5 text-center text-[12px] opacity-90']" aria-hidden="true" />
-              <span v-if="!collapsed" class="truncate font-medium tracking-tight">{{ item.label }}</span>
+              <i
+                :class="[item.icon, 'w-4 text-center text-[12px]']"
+                :style="{ color: isActive(item) ? 'var(--jh-text)' : 'var(--jh-label)' }"
+                aria-hidden="true"
+              />
+              <span v-if="!collapsed" class="truncate">{{ item.label }}</span>
             </button>
           </li>
         </ul>
       </div>
 
       <div v-if="!collapsed">
-        <p
-          class="mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.06em]"
-          :style="{ color: 'var(--jh-muted)' }"
-        >
-          Customizations
-        </p>
+        <p class="jh-nav-label mb-1.5 px-3">Customizations</p>
         <div
-          class="space-y-1.5 rounded-lg px-2.5 py-2"
+          class="space-y-2 rounded-xl px-3 py-2.5"
           :style="{ background: 'var(--jh-surface-2)' }"
         >
           <label class="flex items-center justify-between gap-2" :style="{ color: 'var(--jh-muted)' }">
             <span class="inline-flex items-center gap-2">
-              <i class="fas fa-text-height w-3.5 text-center text-[11px] opacity-80" aria-hidden="true" />
+              <i class="fas fa-text-height w-4 text-center text-[12px]" :style="{ color: 'var(--jh-label)' }" aria-hidden="true" />
               Font
             </span>
             <span class="tabular-nums" :style="{ color: 'var(--jh-text)' }">{{ settingsStore.fontSize }}</span>
@@ -146,14 +148,15 @@ function onFontInput(event) {
           />
           <button
             type="button"
-            class="flex w-full items-center gap-2 rounded-md px-0.5 py-1 text-left transition-colors"
+            class="jh-nav-item flex w-full items-center gap-2.5 rounded-lg py-1 text-left transition-colors"
             :style="{ color: 'var(--jh-muted)' }"
             :aria-pressed="settingsStore.dark"
             @click="toggleDark"
           >
             <i
               :class="settingsStore.dark ? 'fas fa-sun' : 'fas fa-moon'"
-              class="w-3.5 text-center text-[11px]"
+              class="w-4 text-center text-[12px]"
+              :style="{ color: 'var(--jh-label)' }"
               aria-hidden="true"
             />
             <span>{{ settingsStore.dark ? 'Light mode' : 'Dark mode' }}</span>
@@ -163,8 +166,8 @@ function onFontInput(event) {
       <div v-else class="flex flex-col items-center gap-1">
         <button
           type="button"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-lg"
-          :style="{ color: 'var(--jh-muted)' }"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl"
+          :style="{ color: 'var(--jh-label)' }"
           :title="settingsStore.dark ? 'Light mode' : 'Dark mode'"
           @click="toggleDark"
         >
@@ -173,39 +176,39 @@ function onFontInput(event) {
       </div>
     </nav>
 
-    <div class="mt-auto space-y-1.5 border-t p-2" :style="{ borderColor: 'var(--jh-border)' }">
+    <div class="mt-auto space-y-2 border-t p-2.5" :style="{ borderColor: 'var(--jh-border)' }">
       <button
         v-if="!collapsed"
         type="button"
-        class="w-full rounded-lg px-2.5 py-1.5 text-center font-medium transition-colors"
-        :style="{ background: 'var(--jh-active)', color: 'var(--jh-text)' }"
+        class="w-full rounded-xl px-3 py-2.5 text-center transition-colors"
+        :style="{ background: 'var(--jh-active)', color: 'var(--jh-text)', fontWeight: 500 }"
       >
         Invite teammates
       </button>
       <button
         type="button"
-        class="flex w-full items-center rounded-lg text-left transition-colors"
-        :class="collapsed ? 'justify-center py-2' : 'gap-2 px-2.5 py-1.5'"
+        class="jh-nav-item flex w-full items-center rounded-xl text-left transition-colors"
+        :class="collapsed ? 'justify-center py-2.5' : 'gap-2.5 px-3 py-2'"
         :style="{ color: 'var(--jh-muted)' }"
         :title="collapsed ? 'My settings' : undefined"
       >
-        <i class="fas fa-gear w-3.5 text-center text-[12px]" aria-hidden="true" />
+        <i class="fas fa-gear w-4 text-center text-[12px]" :style="{ color: 'var(--jh-label)' }" aria-hidden="true" />
         <span v-if="!collapsed">My settings</span>
       </button>
       <div
-        class="flex items-center rounded-lg"
-        :class="collapsed ? 'justify-center py-1' : 'gap-2 px-1.5 py-1'"
+        class="flex items-center rounded-xl"
+        :class="collapsed ? 'justify-center py-1' : 'gap-2.5 px-2 py-1.5'"
       >
         <div
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
-          :style="{ background: 'var(--jh-surface-2)', color: 'var(--jh-text)' }"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px]"
+          :style="{ background: 'var(--jh-surface-2)', color: 'var(--jh-text)', fontWeight: 500 }"
           title="JackHolding"
         >
           JH
         </div>
         <div v-if="!collapsed" class="min-w-0">
-          <p class="truncate font-medium tracking-tight" :style="{ color: 'var(--jh-text)' }">JackHolding</p>
-          <p class="truncate text-[10px]" :style="{ color: 'var(--jh-muted)' }">Roster instance</p>
+          <p class="truncate" :style="{ color: 'var(--jh-text)', fontWeight: 500 }">JackHolding</p>
+          <p class="truncate text-[12px]" :style="{ color: 'var(--jh-label)', fontWeight: 400 }">Roster instance</p>
         </div>
       </div>
     </div>
