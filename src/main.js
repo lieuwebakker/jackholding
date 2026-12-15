@@ -6,7 +6,7 @@ import './style.css';
 import App from './App.vue';
 import OverviewPage from './pages/OverviewPage.vue';
 import RosterPage from './pages/RosterPage.vue';
-import { applyHtmlDarkClass, settingsStore } from './settingsStore.js';
+import { applyHtmlDarkClass, settingsStore, syncFrameworkFontSize } from './settingsStore.js';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -17,6 +17,7 @@ const router = createRouter({
 });
 
 applyHtmlDarkClass();
+syncFrameworkFontSize();
 
 const app = createApp(App);
 app.provide('settingsStore', settingsStore);

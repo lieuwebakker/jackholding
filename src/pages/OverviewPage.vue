@@ -54,28 +54,36 @@ function open(to) {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-6xl px-6 py-8">
-    <h1 class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+  <div class="mx-auto w-full max-w-5xl px-5 py-6 md:px-7 md:py-8">
+    <h1 class="text-[22px] font-semibold tracking-tight" :style="{ color: 'var(--jh-text)' }">
       Welcome to JackHolding
     </h1>
-    <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+    <p class="mt-1.5 max-w-xl text-[13px] leading-snug" :style="{ color: 'var(--jh-muted)' }">
       Standalone roster instance — thin Vite host around panadero-roster. No Laravel shell.
     </p>
 
-    <div class="mt-8 grid gap-4 md:grid-cols-2">
+    <div class="mt-6 grid gap-3 md:grid-cols-2">
       <section
-        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#1a1a1a]"
+        class="rounded-xl border p-4"
+        :style="{ borderColor: 'var(--jh-border)', background: 'var(--jh-surface)' }"
       >
-        <p class="text-slate-500 dark:text-slate-400">Instance</p>
-        <p class="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">JackHolding</p>
-        <p class="mt-1 text-slate-600 dark:text-slate-400">Product host · sibling of i3v2-bots</p>
-        <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#2a2a2a]">
+        <p class="text-[12px]" :style="{ color: 'var(--jh-muted)' }">Instance</p>
+        <p class="mt-1.5 text-[18px] font-semibold tracking-tight" :style="{ color: 'var(--jh-text)' }">
+          JackHolding
+        </p>
+        <p class="mt-0.5 text-[12px]" :style="{ color: 'var(--jh-muted)' }">
+          Product host · sibling of i3v2-bots
+        </p>
+        <div
+          class="mt-3 h-1.5 overflow-hidden rounded-full"
+          :style="{ background: 'var(--jh-surface-2)' }"
+        >
           <div class="h-full w-[72%] rounded-full bg-blue-500" />
         </div>
-        <div class="mt-4 flex flex-wrap gap-2">
+        <div class="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
-            class="rounded-xl bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-500"
+            class="rounded-lg bg-blue-600 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-blue-500"
             @click="open('/roster')"
           >
             Open Roster
@@ -84,23 +92,30 @@ function open(to) {
       </section>
 
       <section
-        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#1a1a1a]"
+        class="rounded-xl border p-4"
+        :style="{ borderColor: 'var(--jh-border)', background: 'var(--jh-surface)' }"
       >
-        <p class="text-slate-500 dark:text-slate-400">Stack</p>
-        <p class="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">panadero-roster</p>
-        <p class="mt-1 text-slate-600 dark:text-slate-400">v0.5.103 · memory + localStorage · optional folder</p>
-        <div class="mt-5 flex flex-wrap gap-2">
+        <p class="text-[12px]" :style="{ color: 'var(--jh-muted)' }">Stack</p>
+        <p class="mt-1.5 text-[18px] font-semibold tracking-tight" :style="{ color: 'var(--jh-text)' }">
+          panadero-roster
+        </p>
+        <p class="mt-0.5 text-[12px]" :style="{ color: 'var(--jh-muted)' }">
+          v0.5.103 · memory + localStorage · optional folder
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
           <a
             href="https://github.com/lieuwebakker/jackholding"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-xl border border-slate-300 px-4 py-2 font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-[#222]"
+            class="rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-colors"
+            :style="{ borderColor: 'var(--jh-border)', color: 'var(--jh-text)' }"
           >
             Host repo
           </a>
           <button
             type="button"
-            class="rounded-xl border border-slate-300 px-4 py-2 font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-[#222]"
+            class="rounded-lg border px-3 py-1.5 text-[12px] font-medium"
+            :style="{ borderColor: 'var(--jh-border)', color: 'var(--jh-text)' }"
             @click="open('/roster')"
           >
             Preferences
@@ -109,27 +124,34 @@ function open(to) {
       </section>
     </div>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <button
         v-for="card in products"
         :key="card.id"
         type="button"
-        class="group rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#1a1a1a] dark:hover:border-slate-700 dark:hover:bg-[#1f1f1f]"
+        class="group rounded-xl border p-4 text-left transition-colors"
+        :style="{ borderColor: 'var(--jh-border)', background: 'var(--jh-surface)' }"
         @click="open(card.to)"
       >
-        <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start justify-between gap-2">
           <span
-            class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-[#2a2a2a] dark:text-slate-200"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[13px]"
+            :style="{ background: 'var(--jh-surface-2)', color: 'var(--jh-text)' }"
           >
             <i :class="card.icon" aria-hidden="true" />
           </span>
           <i
-            class="fas fa-arrow-up-right-from-square text-slate-400 opacity-0 transition-opacity group-hover:opacity-100"
+            class="fas fa-arrow-up-right-from-square text-[11px] opacity-0 transition-opacity group-hover:opacity-70"
+            :style="{ color: 'var(--jh-muted)' }"
             aria-hidden="true"
           />
         </div>
-        <h2 class="mt-4 font-semibold text-slate-900 dark:text-white">{{ card.title }}</h2>
-        <p class="mt-1 text-slate-600 dark:text-slate-400">{{ card.description }}</p>
+        <h2 class="mt-3 text-[13px] font-semibold tracking-tight" :style="{ color: 'var(--jh-text)' }">
+          {{ card.title }}
+        </h2>
+        <p class="mt-1 text-[12px] leading-snug" :style="{ color: 'var(--jh-muted)' }">
+          {{ card.description }}
+        </p>
       </button>
     </div>
   </div>
