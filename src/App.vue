@@ -1,11 +1,14 @@
 <script setup>
-import HostChromeBar from './components/HostChromeBar.vue';
+import { ref } from 'vue';
+import AppSidebar from './components/AppSidebar.vue';
+
+const search = ref('');
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
-    <HostChromeBar />
-    <main class="w-full min-w-0 px-2 pb-4 pt-2">
+  <div class="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0c0c0c] dark:text-slate-100">
+    <AppSidebar v-model:search="search" />
+    <main class="min-h-screen min-w-0 flex-1 overflow-auto">
       <router-view />
     </main>
   </div>
