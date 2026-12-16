@@ -21,9 +21,6 @@ const labelStyle = computed(() => (
   styles.value?.smallFontSize
   || { fontSize: `${Math.max(10, Number(settingsStore.fontSize) - 2)}px` }
 ));
-const bodyStyle = computed(() => (
-  styles.value?.textFontSize || { fontSize: `${Number(settingsStore.fontSize) || 14}px` }
-));
 const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
