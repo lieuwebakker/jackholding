@@ -5,6 +5,8 @@ import { useScaling } from 'panadero-shared-styling';
 import { settingsStore } from '../settingsStore.js';
 import { instanceConfig } from '../instanceConfig.js';
 import ActivityHeatmap from '../components/ActivityHeatmap.vue';
+import UnitReadinessCard from '../components/UnitReadinessCard.vue';
+import RoleMixCard from '../components/RoleMixCard.vue';
 
 const router = useRouter();
 const { scalingStyles, fontSizes } = useScaling();
@@ -46,16 +48,6 @@ const heroStyle = computed(() => {
 const subtitleStyle = computed(() => (
   styles.value?.subtitleFontSize || { fontSize: `${Math.max(12, Number(settingsStore.fontSize) + 1)}px` }
 ));
-
-/** Thin track that still follows Framework font size (≈ base/5, min 2px). */
-const progressTrackStyle = computed(() => {
-  const base = Number(settingsStore.fontSize) || 14;
-  const h = Math.max(2, Math.round(base / 5));
-  return {
-    height: `${h}px`,
-    background: 'var(--jh-surface-2)',
-  };
-});
 
 const buttonPadStyle = computed(() => (
   styles.value?.buttonPadding || styles.value?.settingsButtonPadding || {}
@@ -136,8 +128,9 @@ function open(to) {
         <p class="mt-0.5" :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
           Product host · sibling of i3v2-bots
         </p>
-        <div class="mt-3 overflow-hidden rounded-full" :style="progressTrackStyle">
-          <div class="h-full w-[72%] rounded-full bg-blue-500" />
+        <!-- Compact unit readiness replaces the thin status progress bar. -->
+        <div class="mt-3">
+          <UnitReadinessCard dense />
         </div>
         <div class="mt-3 flex flex-wrap gap-2">
           <button
@@ -232,6 +225,9 @@ function open(to) {
     <div class="mt-5 grid gap-3 lg:grid-cols-4">
       <div class="min-w-0 lg:col-span-2">
         <ActivityHeatmap />
+      </div>
+      <div class="min-w-0 lg:col-span-2">
+        <RoleMixCard />
       </div>
     </div>
   </div>
