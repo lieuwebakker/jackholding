@@ -32,12 +32,10 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
-const cellPx = computed(() => {
-  const base = Number(settingsStore.fontSize) || 14;
-  return Math.max(8, Math.round(base * 0.75));
-});
-
-const gapPx = computed(() => Math.max(2, Math.round(cellPx.value / 4)));
+/** Fixed cell size — does not follow Framework fontSize. */
+const CELL_PX = 11;
+const GAP_PX = 3;
+const CELL_RADIUS = '1px';
 
 const counts = computed(() => (
   activityCountsForUser(selectedUserId.value, selectedChannel.value)
@@ -51,13 +49,24 @@ const selectedUser = computed(() => (
   users.find((u) => u.id === selectedUserId.value) || null
 ));
 
-const LEVEL = [
-  'var(--jh-surface-2)',
-  '#bfdbfe',
-  '#60a5fa',
-  '#2563eb',
-  '#1e3a8a',
-];
+/** Month label under each week column (only when month changes). */
+const monthLabelByWeek = computed(() => {
+  const out = weeks.value.map(() => '');
+  months.value.forEach((m) => {
+    if (m.index >= 0 && m.index < out.length) out[m.index] = m.label;
+  });
+  return out;
+});
+
+/**
+ * Level 0 must stay muted in both themes (never near-white on dark).
+ * Higher levels step through blue; dark mode stays dim at the low end.
+ */
+const LEVEL = computed(() => (
+  settingsStore.dark
+    ? ['#262626', '#1e3a5f', '#1d4ed8', '#3b82f6', '#60a5fa']
+    : ['#e4e4e7', '#93c5fd', '#60a5fa', '#2563eb', '#1e3a8a']
+));
 
 function cellTitle(day) {
   const label = day.date.toLocaleDateString(undefined, {
@@ -145,54 +154,42 @@ function formatDay(iso) {
       </div>
     </div>
 
-    <div class="mt-4 overflow-x-auto">
-      <div
-        class="mb-1 grid"
-        :style="{
-          gridTemplateColumns: `repeat(${weeks.length}, ${cellPx}px)`,
-          columnGap: `${gapPx}px`,
-          minWidth: `${weeks.length * (cellPx + gapPx)}px`,
-        }"
-      >
+    <!-- Full card width (2-col content); cell px fixed, weeks spaced. -->
+    <div class="mt-4 w-full min-w-0">
+      <div class="mb-1 flex w-full justify-between" :style="labelStyle">
         <span
-          v-for="(m, i) in months"
-          :key="`${m.label}-${i}`"
-          :style="[
-            labelStyle,
-            {
-              gridColumn: m.index + 1,
-              color: 'var(--jh-muted)',
-            },
-          ]"
+          v-for="(label, wi) in monthLabelByWeek"
+          :key="`m-${wi}`"
+          class="truncate text-left"
+          :style="{
+            width: `${CELL_PX}px`,
+            color: 'var(--jh-muted)',
+            visibility: label ? 'visible' : 'hidden',
+          }"
         >
-          {{ m.label }}
+          {{ label || '·' }}
         </span>
       </div>
 
-      <div
-        class="grid"
-        :style="{
-          gridTemplateColumns: `repeat(${weeks.length}, ${cellPx}px)`,
-          columnGap: `${gapPx}px`,
-          rowGap: `${gapPx}px`,
-          minWidth: `${weeks.length * (cellPx + gapPx)}px`,
-        }"
-      >
-        <template v-for="(week, wi) in weeks" :key="`w-${wi}`">
+      <div class="flex w-full justify-between">
+        <div
+          v-for="(week, wi) in weeks"
+          :key="`w-${wi}`"
+          class="flex flex-col"
+          :style="{ gap: `${GAP_PX}px` }"
+        >
           <div
-            v-for="(day, di) in week"
+            v-for="day in week"
             :key="day.key"
-            class="rounded-[3px]"
             :title="cellTitle(day)"
             :style="{
-              width: `${cellPx}px`,
-              height: `${cellPx}px`,
-              gridColumn: wi + 1,
-              gridRow: di + 1,
+              width: `${CELL_PX}px`,
+              height: `${CELL_PX}px`,
+              borderRadius: CELL_RADIUS,
               background: LEVEL[day.level] || LEVEL[0],
             }"
           />
-        </template>
+        </div>
       </div>
     </div>
 
@@ -231,8 +228,13 @@ function formatDay(iso) {
       <span
         v-for="(c, i) in LEVEL"
         :key="`lg-${i}`"
-        class="inline-block rounded-[3px]"
-        :style="{ width: `${cellPx}px`, height: `${cellPx}px`, background: c }"
+        class="inline-block"
+        :style="{
+          width: `${CELL_PX}px`,
+          height: `${CELL_PX}px`,
+          borderRadius: CELL_RADIUS,
+          background: c,
+        }"
       />
       <span :style="{ color: 'var(--jh-muted)' }">More</span>
       <span class="ml-auto max-w-xl" :style="{ color: 'var(--jh-label, var(--jh-muted))' }">
