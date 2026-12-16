@@ -32,6 +32,13 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
+const cellPx = computed(() => {
+  const base = Number(settingsStore.fontSize) || 14;
+  return Math.max(8, Math.round(base * 0.75));
+});
+
+const gapPx = computed(() => Math.max(2, Math.round(cellPx.value / 4)));
+
 const counts = computed(() => (
   activityCountsForUser(selectedUserId.value, selectedChannel.value)
 ));
@@ -43,18 +50,6 @@ const stats = computed(() => activityStats(counts.value));
 const selectedUser = computed(() => (
   users.find((u) => u.id === selectedUserId.value) || null
 ));
-
-/** Month label under each week column (only when month changes). */
-const monthLabelByWeek = computed(() => {
-  const out = weeks.value.map(() => '');
-  months.value.forEach((m) => {
-    if (m.index >= 0 && m.index < out.length) out[m.index] = m.label;
-  });
-  return out;
-});
-
-/** Row labels for Sun→Sat columns (GitHub-style: Mon / Wed / Fri). */
-const weekdayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
 
 const LEVEL = [
   'var(--jh-surface-2)',
@@ -150,58 +145,54 @@ function formatDay(iso) {
       </div>
     </div>
 
-    <!--
-      GitHub-style: fixed 10px cells × 7 weekdays. Columns spaced to fill width;
-      cell size is NOT tied to Framework fontSize.
-    -->
-    <div class="mt-4 w-full min-w-0">
-      <div class="mb-1 flex w-full" :style="labelStyle">
-        <span class="w-6 shrink-0" aria-hidden="true" />
-        <div class="flex min-w-0 flex-1 justify-between">
-          <span
-            v-for="(label, wi) in monthLabelByWeek"
-            :key="`m-${wi}`"
-            class="w-[10px] truncate text-center"
-            :style="{ color: 'var(--jh-muted)', visibility: label ? 'visible' : 'hidden' }"
-          >
-            {{ label || '·' }}
-          </span>
-        </div>
+    <div class="mt-4 overflow-x-auto">
+      <div
+        class="mb-1 grid"
+        :style="{
+          gridTemplateColumns: `repeat(${weeks.length}, ${cellPx}px)`,
+          columnGap: `${gapPx}px`,
+          minWidth: `${weeks.length * (cellPx + gapPx)}px`,
+        }"
+      >
+        <span
+          v-for="(m, i) in months"
+          :key="`${m.label}-${i}`"
+          :style="[
+            labelStyle,
+            {
+              gridColumn: m.index + 1,
+              color: 'var(--jh-muted)',
+            },
+          ]"
+        >
+          {{ m.label }}
+        </span>
       </div>
 
-      <div class="flex w-full items-start">
-        <div
-          class="mr-1 flex w-5 shrink-0 flex-col gap-[2px]"
-          :style="[labelStyle, { color: 'var(--jh-muted)' }]"
-          aria-hidden="true"
-        >
-          <span
-            v-for="(lbl, i) in weekdayLabels"
-            :key="`wd-${i}`"
-            class="flex h-[10px] items-center leading-none"
-          >
-            {{ lbl }}
-          </span>
-        </div>
-
-        <div class="flex min-w-0 flex-1 justify-between">
+      <div
+        class="grid"
+        :style="{
+          gridTemplateColumns: `repeat(${weeks.length}, ${cellPx}px)`,
+          columnGap: `${gapPx}px`,
+          rowGap: `${gapPx}px`,
+          minWidth: `${weeks.length * (cellPx + gapPx)}px`,
+        }"
+      >
+        <template v-for="(week, wi) in weeks" :key="`w-${wi}`">
           <div
-            v-for="(week, wi) in weeks"
-            :key="`w-${wi}`"
-            class="flex flex-col gap-[2px]"
-          >
-            <div
-              v-for="day in week"
-              :key="day.key"
-              class="h-[10px] w-[10px] rounded-[2px]"
-              :title="cellTitle(day)"
-              :style="{
-                background: LEVEL[day.level] || LEVEL[0],
-                boxShadow: day.level === 0 ? 'inset 0 0 0 1px var(--jh-border)' : 'none',
-              }"
-            />
-          </div>
-        </div>
+            v-for="(day, di) in week"
+            :key="day.key"
+            class="rounded-[3px]"
+            :title="cellTitle(day)"
+            :style="{
+              width: `${cellPx}px`,
+              height: `${cellPx}px`,
+              gridColumn: wi + 1,
+              gridRow: di + 1,
+              background: LEVEL[day.level] || LEVEL[0],
+            }"
+          />
+        </template>
       </div>
     </div>
 
@@ -240,8 +231,8 @@ function formatDay(iso) {
       <span
         v-for="(c, i) in LEVEL"
         :key="`lg-${i}`"
-        class="inline-block rounded-[2px]"
-        :style="{ width: '10px', height: '10px', background: c }"
+        class="inline-block rounded-[3px]"
+        :style="{ width: `${cellPx}px`, height: `${cellPx}px`, background: c }"
       />
       <span :style="{ color: 'var(--jh-muted)' }">More</span>
       <span class="ml-auto max-w-xl" :style="{ color: 'var(--jh-label, var(--jh-muted))' }">
