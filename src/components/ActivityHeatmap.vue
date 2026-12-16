@@ -24,6 +24,10 @@ const labelStyle = computed(() => (
 const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
+/** Same as product card titles (Browser / folder, …). */
+const cardTitleStyle = computed(() => (
+  styles.value?.subtitleFontSize || { fontSize: `${Math.max(12, Number(settingsStore.fontSize) + 1)}px` }
+));
 
 /** User control: smaller type, ~25% wider box, ellipsis on long names. */
 const USER_SELECT_WIDTH_PX = Math.round(112 * 1.25);
@@ -103,14 +107,20 @@ const gridMinWidth = computed(() => {
   >
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
-        <p :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
-          {{ activityMeta.title }} · {{ activityMeta.metricLabel.toLowerCase() }}
-        </p>
+        <h2
+          class="font-semibold tracking-tight"
+          :style="[{ color: 'var(--jh-text)' }, cardTitleStyle]"
+        >
+          {{ activityMeta.title }}
+        </h2>
         <p
           class="mt-1 font-semibold tabular-nums tracking-tight"
           :style="[{ color: 'var(--jh-text)' }, titleStyle]"
         >
           {{ stats.total.toLocaleString() }}
+        </p>
+        <p class="mt-0.5" :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
+          {{ activityMeta.metricLabel }}
         </p>
       </div>
 
