@@ -32,10 +32,10 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
-/** Fixed cell size — does not follow Framework fontSize. */
-const CELL_PX = 11;
-const GAP_PX = 3;
-const CELL_RADIUS = '1px';
+/** Fixed cell geometry — not tied to Framework fontSize (Grok-style). */
+const CELL_PX = 10;
+const GAP_PX = 2;
+const CELL_RADIUS = '2px';
 
 const counts = computed(() => (
   activityCountsForUser(selectedUserId.value, selectedChannel.value)
@@ -49,23 +49,15 @@ const selectedUser = computed(() => (
   users.find((u) => u.id === selectedUserId.value) || null
 ));
 
-/** Month label under each week column (only when month changes). */
-const monthLabelByWeek = computed(() => {
-  const out = weeks.value.map(() => '');
-  months.value.forEach((m) => {
-    if (m.index >= 0 && m.index < out.length) out[m.index] = m.label;
-  });
-  return out;
-});
-
 /**
- * Level 0 must stay muted in both themes (never near-white on dark).
- * Higher levels step through blue; dark mode stays dim at the low end.
+ * Reference-aligned blues.
+ * Light empty ≈ near white (not zinc-200 grey).
+ * Dark empty ≈ near surface (never bright / white).
  */
 const LEVEL = computed(() => (
   settingsStore.dark
-    ? ['#262626', '#1e3a5f', '#1d4ed8', '#3b82f6', '#60a5fa']
-    : ['#e4e4e7', '#93c5fd', '#60a5fa', '#2563eb', '#1e3a8a']
+    ? ['#222222', '#1a3a6e', '#1e5bb8', '#3b82f6', '#60a5fa']
+    : ['#f0f0f0', '#b3d4ff', '#6ba4f5', '#3b82f6', '#1a6ef0']
 ));
 
 function cellTitle(day) {
@@ -82,13 +74,20 @@ function formatMonth(ym) {
   if (!ym) return '—';
   const [y, m] = String(ym).split('-').map(Number);
   const d = new Date(y, (m || 1) - 1, 1);
-  return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  return d.toLocaleDateString(undefined, { month: 'long' });
 }
 
 function formatDay(iso) {
   if (!iso) return '—';
   const d = new Date(`${iso}T00:00:00`);
   return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/** Left % for a week column (justify-between). */
+function weekLeftPct(index) {
+  const n = weeks.value.length;
+  if (n <= 1) return 0;
+  return (index / (n - 1)) * 100;
 }
 </script>
 
@@ -130,8 +129,8 @@ function formatDay(iso) {
         </label>
 
         <div
-          class="inline-flex overflow-hidden rounded-full border"
-          :style="{ borderColor: 'var(--jh-border)' }"
+          class="inline-flex overflow-hidden rounded-lg p-0.5"
+          :style="{ background: 'var(--jh-surface-2)' }"
           role="group"
           aria-label="Channel filter"
         >
@@ -139,11 +138,16 @@ function formatDay(iso) {
             v-for="ch in channels"
             :key="ch"
             type="button"
-            class="px-2.5 py-1 capitalize transition-colors"
+            class="rounded-md px-2.5 py-1 capitalize transition-colors"
             :style="[
               labelStyle,
               selectedChannel === ch
-                ? { background: 'var(--jh-surface-2)', color: 'var(--jh-text)', fontWeight: 500 }
+                ? {
+                    background: 'var(--jh-surface)',
+                    color: 'var(--jh-text)',
+                    fontWeight: 500,
+                    boxShadow: '0 0 0 1px var(--jh-border)',
+                  }
                 : { color: 'var(--jh-muted)' },
             ]"
             @click="selectedChannel = ch"
@@ -154,20 +158,19 @@ function formatDay(iso) {
       </div>
     </div>
 
-    <!-- Full card width (2-col content); cell px fixed, weeks spaced. -->
+    <!-- Full card width; fixed cell size; weeks spaced like reference. -->
     <div class="mt-4 w-full min-w-0">
-      <div class="mb-1 flex w-full justify-between" :style="labelStyle">
+      <div class="relative mb-1 h-4 w-full" :style="labelStyle">
         <span
-          v-for="(label, wi) in monthLabelByWeek"
-          :key="`m-${wi}`"
-          class="truncate text-left"
+          v-for="(m, i) in months"
+          :key="`m-${m.label}-${i}`"
+          class="absolute top-0 whitespace-nowrap capitalize"
           :style="{
-            width: `${CELL_PX}px`,
+            left: `${weekLeftPct(m.index)}%`,
             color: 'var(--jh-muted)',
-            visibility: label ? 'visible' : 'hidden',
           }"
         >
-          {{ label || '·' }}
+          {{ m.label }}
         </span>
       </div>
 
@@ -199,7 +202,7 @@ function formatDay(iso) {
     >
       <div>
         <p :style="{ color: 'var(--jh-muted)' }">Most active month</p>
-        <p class="font-medium" :style="{ color: 'var(--jh-text)' }">
+        <p class="font-medium capitalize" :style="{ color: 'var(--jh-text)' }">
           {{ formatMonth(stats.mostActiveMonth?.month) }}
         </p>
       </div>
