@@ -37,10 +37,11 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
-const heroStyle = computed(() => (
-  styles.value?.largeFontSize
-  || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
-));
+/** Page hero — larger than card titles (base+10). */
+const heroStyle = computed(() => {
+  const base = Number(settingsStore.fontSize) || 14;
+  return { fontSize: `${Math.max(24, base + 10)}px` };
+});
 
 const subtitleStyle = computed(() => (
   styles.value?.subtitleFontSize || { fontSize: `${Math.max(12, Number(settingsStore.fontSize) + 1)}px` }
@@ -119,12 +120,6 @@ function open(to) {
     >
       Welcome to {{ instanceConfig.name }}
     </h1>
-    <p
-      class="mt-1.5 max-w-xl leading-snug"
-      :style="[{ color: 'var(--jh-muted)' }, bodyStyle]"
-    >
-      Standalone roster instance — thin Vite host around panadero-roster. No Laravel shell.
-    </p>
 
     <div class="mt-6 grid gap-3 md:grid-cols-2">
       <section
