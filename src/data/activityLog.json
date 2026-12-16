@@ -1,0 +1,904 @@
+{
+  "title": "Activity",
+  "metricLabel": "Events",
+  "users": [
+    {
+      "id": "lieuwe",
+      "name": "Lieuwe Bakker",
+      "role": "Owner"
+    },
+    {
+      "id": "jack",
+      "name": "JackHolding",
+      "role": "Agent"
+    },
+    {
+      "id": "crew",
+      "name": "Crew planner",
+      "role": "Operator"
+    }
+  ],
+  "channels": [
+    "all",
+    "roster",
+    "host",
+    "agent"
+  ],
+  "note": "Seed log shipped in the host repo (no DB). Append runtime events via localStorage key jackholding-activity-log; optional folder sync can mirror NDJSON later.",
+  "days": {
+    "lieuwe": {
+      "2026-09-03": {
+        "n": 12,
+        "channel": "host"
+      },
+      "2026-09-08": {
+        "n": 32,
+        "channel": "roster"
+      },
+      "2026-09-15": {
+        "n": 45,
+        "channel": "roster"
+      },
+      "2026-09-22": {
+        "n": 25,
+        "channel": "host"
+      },
+      "2026-10-01": {
+        "n": 62,
+        "channel": "agent"
+      },
+      "2026-10-06": {
+        "n": 88,
+        "channel": "roster"
+      },
+      "2026-10-13": {
+        "n": 54,
+        "channel": "roster"
+      },
+      "2026-10-20": {
+        "n": 71,
+        "channel": "agent"
+      },
+      "2026-10-27": {
+        "n": 39,
+        "channel": "host"
+      },
+      "2026-11-03": {
+        "n": 95,
+        "channel": "roster"
+      },
+      "2026-11-10": {
+        "n": 120,
+        "channel": "agent"
+      },
+      "2026-11-14": {
+        "n": 77,
+        "channel": "roster"
+      },
+      "2026-11-21": {
+        "n": 156,
+        "channel": "agent"
+      },
+      "2026-11-28": {
+        "n": 64,
+        "channel": "host"
+      },
+      "2026-12-02": {
+        "n": 76,
+        "channel": "roster"
+      },
+      "2026-12-08": {
+        "n": 91,
+        "channel": "agent"
+      },
+      "2026-12-12": {
+        "n": 73,
+        "channel": "roster"
+      },
+      "2026-12-15": {
+        "n": 110,
+        "channel": "agent"
+      },
+      "2026-12-16": {
+        "n": 89,
+        "channel": "host"
+      },
+      "2025-12-17": {
+        "n": 70,
+        "channel": "roster"
+      },
+      "2025-12-18": {
+        "n": 61,
+        "channel": "agent"
+      },
+      "2025-12-23": {
+        "n": 57,
+        "channel": "roster"
+      },
+      "2025-12-24": {
+        "n": 69,
+        "channel": "host"
+      },
+      "2025-12-25": {
+        "n": 90,
+        "channel": "host"
+      },
+      "2025-12-26": {
+        "n": 89,
+        "channel": "agent"
+      },
+      "2025-12-29": {
+        "n": 72,
+        "channel": "roster"
+      },
+      "2025-12-31": {
+        "n": 82,
+        "channel": "host"
+      },
+      "2026-01-01": {
+        "n": 18,
+        "channel": "host"
+      },
+      "2026-01-05": {
+        "n": 29,
+        "channel": "host"
+      },
+      "2026-01-06": {
+        "n": 21,
+        "channel": "roster"
+      },
+      "2026-01-09": {
+        "n": 10,
+        "channel": "roster"
+      },
+      "2026-01-20": {
+        "n": 23,
+        "channel": "host"
+      },
+      "2026-01-26": {
+        "n": 28,
+        "channel": "roster"
+      },
+      "2026-01-27": {
+        "n": 18,
+        "channel": "roster"
+      },
+      "2026-02-02": {
+        "n": 15,
+        "channel": "agent"
+      },
+      "2026-02-03": {
+        "n": 15,
+        "channel": "host"
+      },
+      "2026-02-04": {
+        "n": 40,
+        "channel": "roster"
+      },
+      "2026-02-05": {
+        "n": 8,
+        "channel": "roster"
+      },
+      "2026-02-06": {
+        "n": 25,
+        "channel": "host"
+      },
+      "2026-02-09": {
+        "n": 18,
+        "channel": "host"
+      },
+      "2026-02-13": {
+        "n": 30,
+        "channel": "roster"
+      },
+      "2026-02-18": {
+        "n": 20,
+        "channel": "host"
+      },
+      "2026-02-20": {
+        "n": 32,
+        "channel": "agent"
+      },
+      "2026-02-24": {
+        "n": 13,
+        "channel": "host"
+      },
+      "2026-02-25": {
+        "n": 8,
+        "channel": "host"
+      },
+      "2026-02-27": {
+        "n": 32,
+        "channel": "host"
+      },
+      "2026-03-03": {
+        "n": 34,
+        "channel": "agent"
+      },
+      "2026-03-04": {
+        "n": 5,
+        "channel": "agent"
+      },
+      "2026-03-06": {
+        "n": 22,
+        "channel": "agent"
+      },
+      "2026-03-10": {
+        "n": 32,
+        "channel": "roster"
+      },
+      "2026-03-11": {
+        "n": 21,
+        "channel": "host"
+      },
+      "2026-03-16": {
+        "n": 24,
+        "channel": "host"
+      },
+      "2026-03-18": {
+        "n": 14,
+        "channel": "host"
+      },
+      "2026-03-19": {
+        "n": 39,
+        "channel": "host"
+      },
+      "2026-03-26": {
+        "n": 28,
+        "channel": "host"
+      },
+      "2026-03-31": {
+        "n": 20,
+        "channel": "host"
+      },
+      "2026-04-03": {
+        "n": 9,
+        "channel": "roster"
+      },
+      "2026-04-07": {
+        "n": 13,
+        "channel": "host"
+      },
+      "2026-04-10": {
+        "n": 32,
+        "channel": "agent"
+      },
+      "2026-04-20": {
+        "n": 28,
+        "channel": "agent"
+      },
+      "2026-04-21": {
+        "n": 33,
+        "channel": "agent"
+      },
+      "2026-04-22": {
+        "n": 9,
+        "channel": "host"
+      },
+      "2026-04-23": {
+        "n": 40,
+        "channel": "agent"
+      },
+      "2026-04-24": {
+        "n": 5,
+        "channel": "host"
+      },
+      "2026-04-27": {
+        "n": 8,
+        "channel": "agent"
+      },
+      "2026-04-28": {
+        "n": 26,
+        "channel": "host"
+      },
+      "2026-04-29": {
+        "n": 22,
+        "channel": "host"
+      },
+      "2026-05-01": {
+        "n": 35,
+        "channel": "host"
+      },
+      "2026-05-04": {
+        "n": 31,
+        "channel": "roster"
+      },
+      "2026-05-05": {
+        "n": 32,
+        "channel": "host"
+      },
+      "2026-05-06": {
+        "n": 34,
+        "channel": "roster"
+      },
+      "2026-05-08": {
+        "n": 11,
+        "channel": "agent"
+      },
+      "2026-05-11": {
+        "n": 26,
+        "channel": "agent"
+      },
+      "2026-05-13": {
+        "n": 17,
+        "channel": "host"
+      },
+      "2026-05-14": {
+        "n": 32,
+        "channel": "host"
+      },
+      "2026-05-15": {
+        "n": 20,
+        "channel": "roster"
+      },
+      "2026-05-19": {
+        "n": 11,
+        "channel": "agent"
+      },
+      "2026-05-20": {
+        "n": 5,
+        "channel": "agent"
+      },
+      "2026-05-26": {
+        "n": 35,
+        "channel": "roster"
+      },
+      "2026-05-27": {
+        "n": 8,
+        "channel": "roster"
+      },
+      "2026-05-28": {
+        "n": 29,
+        "channel": "host"
+      },
+      "2026-05-29": {
+        "n": 23,
+        "channel": "roster"
+      },
+      "2026-06-01": {
+        "n": 40,
+        "channel": "agent"
+      },
+      "2026-06-03": {
+        "n": 23,
+        "channel": "host"
+      },
+      "2026-06-04": {
+        "n": 39,
+        "channel": "host"
+      },
+      "2026-06-05": {
+        "n": 8,
+        "channel": "roster"
+      },
+      "2026-06-08": {
+        "n": 37,
+        "channel": "roster"
+      },
+      "2026-06-10": {
+        "n": 37,
+        "channel": "host"
+      },
+      "2026-06-11": {
+        "n": 9,
+        "channel": "host"
+      },
+      "2026-06-16": {
+        "n": 20,
+        "channel": "host"
+      },
+      "2026-06-18": {
+        "n": 31,
+        "channel": "host"
+      },
+      "2026-06-23": {
+        "n": 18,
+        "channel": "roster"
+      },
+      "2026-06-25": {
+        "n": 30,
+        "channel": "roster"
+      },
+      "2026-06-26": {
+        "n": 24,
+        "channel": "agent"
+      },
+      "2026-06-29": {
+        "n": 5,
+        "channel": "host"
+      },
+      "2026-06-30": {
+        "n": 11,
+        "channel": "agent"
+      },
+      "2026-07-01": {
+        "n": 37,
+        "channel": "host"
+      },
+      "2026-07-02": {
+        "n": 9,
+        "channel": "roster"
+      },
+      "2026-07-06": {
+        "n": 33,
+        "channel": "host"
+      },
+      "2026-07-14": {
+        "n": 24,
+        "channel": "agent"
+      },
+      "2026-07-16": {
+        "n": 21,
+        "channel": "host"
+      },
+      "2026-07-17": {
+        "n": 40,
+        "channel": "host"
+      },
+      "2026-07-20": {
+        "n": 18,
+        "channel": "roster"
+      },
+      "2026-07-22": {
+        "n": 21,
+        "channel": "agent"
+      },
+      "2026-07-23": {
+        "n": 8,
+        "channel": "roster"
+      },
+      "2026-07-24": {
+        "n": 22,
+        "channel": "roster"
+      },
+      "2026-07-27": {
+        "n": 13,
+        "channel": "roster"
+      },
+      "2026-07-29": {
+        "n": 33,
+        "channel": "agent"
+      },
+      "2026-07-31": {
+        "n": 12,
+        "channel": "host"
+      },
+      "2026-08-03": {
+        "n": 14,
+        "channel": "agent"
+      },
+      "2026-08-04": {
+        "n": 40,
+        "channel": "roster"
+      },
+      "2026-08-05": {
+        "n": 7,
+        "channel": "host"
+      },
+      "2026-08-06": {
+        "n": 27,
+        "channel": "host"
+      },
+      "2026-08-07": {
+        "n": 11,
+        "channel": "host"
+      },
+      "2026-08-10": {
+        "n": 31,
+        "channel": "agent"
+      },
+      "2026-08-14": {
+        "n": 16,
+        "channel": "host"
+      },
+      "2026-08-18": {
+        "n": 26,
+        "channel": "agent"
+      },
+      "2026-08-20": {
+        "n": 20,
+        "channel": "agent"
+      },
+      "2026-08-21": {
+        "n": 11,
+        "channel": "agent"
+      },
+      "2026-08-24": {
+        "n": 35,
+        "channel": "host"
+      },
+      "2026-08-25": {
+        "n": 27,
+        "channel": "roster"
+      },
+      "2026-08-26": {
+        "n": 19,
+        "channel": "host"
+      },
+      "2026-08-27": {
+        "n": 30,
+        "channel": "host"
+      },
+      "2026-08-28": {
+        "n": 22,
+        "channel": "host"
+      },
+      "2026-08-31": {
+        "n": 30,
+        "channel": "agent"
+      },
+      "2026-09-07": {
+        "n": 21,
+        "channel": "agent"
+      },
+      "2026-09-09": {
+        "n": 32,
+        "channel": "roster"
+      },
+      "2026-09-11": {
+        "n": 17,
+        "channel": "roster"
+      },
+      "2026-09-14": {
+        "n": 32,
+        "channel": "agent"
+      },
+      "2026-09-16": {
+        "n": 26,
+        "channel": "host"
+      },
+      "2026-09-21": {
+        "n": 37,
+        "channel": "roster"
+      },
+      "2026-09-23": {
+        "n": 40,
+        "channel": "roster"
+      },
+      "2026-09-24": {
+        "n": 29,
+        "channel": "roster"
+      },
+      "2026-09-30": {
+        "n": 5,
+        "channel": "agent"
+      },
+      "2026-10-08": {
+        "n": 35,
+        "channel": "agent"
+      },
+      "2026-10-12": {
+        "n": 46,
+        "channel": "agent"
+      },
+      "2026-10-14": {
+        "n": 34,
+        "channel": "host"
+      },
+      "2026-10-15": {
+        "n": 55,
+        "channel": "host"
+      },
+      "2026-10-22": {
+        "n": 40,
+        "channel": "roster"
+      },
+      "2026-10-23": {
+        "n": 25,
+        "channel": "agent"
+      },
+      "2026-10-30": {
+        "n": 58,
+        "channel": "agent"
+      },
+      "2026-11-02": {
+        "n": 70,
+        "channel": "agent"
+      },
+      "2026-11-04": {
+        "n": 84,
+        "channel": "host"
+      },
+      "2026-11-16": {
+        "n": 83,
+        "channel": "agent"
+      },
+      "2026-11-19": {
+        "n": 70,
+        "channel": "roster"
+      },
+      "2026-11-23": {
+        "n": 86,
+        "channel": "agent"
+      },
+      "2026-11-25": {
+        "n": 73,
+        "channel": "host"
+      },
+      "2026-11-26": {
+        "n": 75,
+        "channel": "roster"
+      },
+      "2026-11-30": {
+        "n": 69,
+        "channel": "host"
+      },
+      "2026-12-01": {
+        "n": 68,
+        "channel": "host"
+      },
+      "2026-12-03": {
+        "n": 58,
+        "channel": "roster"
+      },
+      "2026-12-04": {
+        "n": 79,
+        "channel": "roster"
+      },
+      "2026-12-14": {
+        "n": 77,
+        "channel": "host"
+      }
+    },
+    "jack": {
+      "2026-10-01": {
+        "n": 44,
+        "channel": "agent"
+      },
+      "2026-10-15": {
+        "n": 55,
+        "channel": "agent"
+      },
+      "2026-11-01": {
+        "n": 80,
+        "channel": "agent"
+      },
+      "2026-11-11": {
+        "n": 73,
+        "channel": "agent"
+      },
+      "2026-11-21": {
+        "n": 130,
+        "channel": "agent"
+      },
+      "2026-12-01": {
+        "n": 44,
+        "channel": "agent"
+      },
+      "2026-12-10": {
+        "n": 68,
+        "channel": "agent"
+      },
+      "2026-12-16": {
+        "n": 61,
+        "channel": "agent"
+      },
+      "2026-09-04": {
+        "n": 4,
+        "channel": "agent"
+      },
+      "2026-09-22": {
+        "n": 9,
+        "channel": "agent"
+      },
+      "2026-09-24": {
+        "n": 20,
+        "channel": "agent"
+      },
+      "2026-09-25": {
+        "n": 17,
+        "channel": "agent"
+      },
+      "2026-09-28": {
+        "n": 15,
+        "channel": "agent"
+      },
+      "2026-10-02": {
+        "n": 38,
+        "channel": "agent"
+      },
+      "2026-10-05": {
+        "n": 24,
+        "channel": "agent"
+      },
+      "2026-10-08": {
+        "n": 29,
+        "channel": "agent"
+      },
+      "2026-10-09": {
+        "n": 28,
+        "channel": "agent"
+      },
+      "2026-10-13": {
+        "n": 39,
+        "channel": "agent"
+      },
+      "2026-10-14": {
+        "n": 30,
+        "channel": "agent"
+      },
+      "2026-10-16": {
+        "n": 36,
+        "channel": "agent"
+      },
+      "2026-10-21": {
+        "n": 26,
+        "channel": "agent"
+      },
+      "2026-10-26": {
+        "n": 28,
+        "channel": "agent"
+      },
+      "2026-10-29": {
+        "n": 39,
+        "channel": "agent"
+      },
+      "2026-10-30": {
+        "n": 23,
+        "channel": "agent"
+      },
+      "2026-11-04": {
+        "n": 73,
+        "channel": "agent"
+      },
+      "2026-11-16": {
+        "n": 57,
+        "channel": "agent"
+      },
+      "2026-11-17": {
+        "n": 64,
+        "channel": "agent"
+      },
+      "2026-11-23": {
+        "n": 67,
+        "channel": "agent"
+      },
+      "2026-11-24": {
+        "n": 68,
+        "channel": "agent"
+      },
+      "2026-11-26": {
+        "n": 78,
+        "channel": "agent"
+      },
+      "2026-11-27": {
+        "n": 57,
+        "channel": "agent"
+      },
+      "2026-11-30": {
+        "n": 75,
+        "channel": "agent"
+      },
+      "2026-12-02": {
+        "n": 75,
+        "channel": "agent"
+      },
+      "2026-12-04": {
+        "n": 63,
+        "channel": "agent"
+      },
+      "2026-12-08": {
+        "n": 74,
+        "channel": "agent"
+      },
+      "2026-12-14": {
+        "n": 63,
+        "channel": "agent"
+      },
+      "2026-12-15": {
+        "n": 67,
+        "channel": "agent"
+      }
+    },
+    "crew": {
+      "2026-09-10": {
+        "n": 8,
+        "channel": "roster"
+      },
+      "2026-10-05": {
+        "n": 22,
+        "channel": "roster"
+      },
+      "2026-11-05": {
+        "n": 31,
+        "channel": "roster"
+      },
+      "2026-11-18": {
+        "n": 19,
+        "channel": "roster"
+      },
+      "2026-12-04": {
+        "n": 27,
+        "channel": "roster"
+      },
+      "2026-12-14": {
+        "n": 66,
+        "channel": "host"
+      },
+      "2026-08-03": {
+        "n": 9,
+        "channel": "host"
+      },
+      "2026-08-10": {
+        "n": 10,
+        "channel": "roster"
+      },
+      "2026-08-11": {
+        "n": 10,
+        "channel": "roster"
+      },
+      "2026-08-12": {
+        "n": 9,
+        "channel": "roster"
+      },
+      "2026-08-13": {
+        "n": 18,
+        "channel": "roster"
+      },
+      "2026-08-20": {
+        "n": 10,
+        "channel": "roster"
+      },
+      "2026-08-25": {
+        "n": 9,
+        "channel": "roster"
+      },
+      "2026-09-01": {
+        "n": 6,
+        "channel": "roster"
+      },
+      "2026-09-02": {
+        "n": 4,
+        "channel": "host"
+      },
+      "2026-09-04": {
+        "n": 8,
+        "channel": "host"
+      },
+      "2026-09-16": {
+        "n": 8,
+        "channel": "roster"
+      },
+      "2026-09-21": {
+        "n": 7,
+        "channel": "roster"
+      },
+      "2026-09-23": {
+        "n": 14,
+        "channel": "host"
+      },
+      "2026-09-28": {
+        "n": 10,
+        "channel": "host"
+      },
+      "2026-10-16": {
+        "n": 30,
+        "channel": "roster"
+      },
+      "2026-11-06": {
+        "n": 52,
+        "channel": "roster"
+      },
+      "2026-11-12": {
+        "n": 65,
+        "channel": "roster"
+      },
+      "2026-11-27": {
+        "n": 61,
+        "channel": "roster"
+      },
+      "2026-12-07": {
+        "n": 61,
+        "channel": "roster"
+      },
+      "2026-12-09": {
+        "n": 66,
+        "channel": "host"
+      },
+      "2026-12-11": {
+        "n": 63,
+        "channel": "host"
+      }
+    }
+  }
+}
