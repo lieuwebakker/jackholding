@@ -32,9 +32,10 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
-/** Fixed cell geometry — not tied to Framework fontSize (Grok-style). */
-const CELL_PX = 10;
-const GAP_PX = 2;
+/** Fixed cell geometry — not tied to Framework fontSize. */
+const CELL_PX = 13;
+const GAP_PX = 3;
+const WEEK_GAP_PX = 3;
 const CELL_RADIUS = '2px';
 
 const counts = computed(() => (
@@ -50,14 +51,13 @@ const selectedUser = computed(() => (
 ));
 
 /**
- * Reference-aligned blues.
- * Light empty ≈ near white (not zinc-200 grey).
- * Dark empty ≈ near surface (never bright / white).
+ * Lighter mid blues, same dark peak.
+ * Light empty ≈ near white; dark empty ≈ near surface.
  */
 const LEVEL = computed(() => (
   settingsStore.dark
-    ? ['#222222', '#1a3a6e', '#1e5bb8', '#3b82f6', '#60a5fa']
-    : ['#f0f0f0', '#b3d4ff', '#6ba4f5', '#3b82f6', '#1a6ef0']
+    ? ['#222222', '#1e3a5f', '#2563a8', '#3b82f6', '#1a6ef0']
+    : ['#f0f0f0', '#dbeafe', '#bfdbfe', '#60a5fa', '#1a6ef0']
 ));
 
 function cellTitle(day) {
@@ -83,12 +83,15 @@ function formatDay(iso) {
   return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-/** Left % for a week column (justify-between). */
-function weekLeftPct(index) {
-  const n = weeks.value.length;
-  if (n <= 1) return 0;
-  return (index / (n - 1)) * 100;
+/** Pixel offset for packed week columns (tight week gap). */
+function weekLeftPx(index) {
+  return index * (CELL_PX + WEEK_GAP_PX);
 }
+
+const gridMinWidth = computed(() => {
+  const n = weeks.value.length || 53;
+  return n * CELL_PX + Math.max(0, n - 1) * WEEK_GAP_PX;
+});
 </script>
 
 <template>
@@ -158,40 +161,42 @@ function weekLeftPct(index) {
       </div>
     </div>
 
-    <!-- Full card width; fixed cell size; weeks spaced like reference. -->
-    <div class="mt-4 w-full min-w-0">
-      <div class="relative mb-1 h-4 w-full" :style="labelStyle">
-        <span
-          v-for="(m, i) in months"
-          :key="`m-${m.label}-${i}`"
-          class="absolute top-0 whitespace-nowrap capitalize"
-          :style="{
-            left: `${weekLeftPct(m.index)}%`,
-            color: 'var(--jh-muted)',
-          }"
-        >
-          {{ m.label }}
-        </span>
-      </div>
-
-      <div class="flex w-full justify-between">
-        <div
-          v-for="(week, wi) in weeks"
-          :key="`w-${wi}`"
-          class="flex flex-col"
-          :style="{ gap: `${GAP_PX}px` }"
-        >
-          <div
-            v-for="day in week"
-            :key="day.key"
-            :title="cellTitle(day)"
+    <!-- Packed weeks (small gap); fixed cell size — no font scaling. -->
+    <div class="mt-4 w-full min-w-0 overflow-x-auto">
+      <div class="relative" :style="{ minWidth: `${gridMinWidth}px` }">
+        <div class="relative mb-1 h-4" :style="labelStyle">
+          <span
+            v-for="(m, i) in months"
+            :key="`m-${m.label}-${i}`"
+            class="absolute top-0 whitespace-nowrap capitalize"
             :style="{
-              width: `${CELL_PX}px`,
-              height: `${CELL_PX}px`,
-              borderRadius: CELL_RADIUS,
-              background: LEVEL[day.level] || LEVEL[0],
+              left: `${weekLeftPx(m.index)}px`,
+              color: 'var(--jh-muted)',
             }"
-          />
+          >
+            {{ m.label }}
+          </span>
+        </div>
+
+        <div class="flex" :style="{ gap: `${WEEK_GAP_PX}px` }">
+          <div
+            v-for="(week, wi) in weeks"
+            :key="`w-${wi}`"
+            class="flex flex-col"
+            :style="{ gap: `${GAP_PX}px` }"
+          >
+            <div
+              v-for="day in week"
+              :key="day.key"
+              :title="cellTitle(day)"
+              :style="{
+                width: `${CELL_PX}px`,
+                height: `${CELL_PX}px`,
+                borderRadius: CELL_RADIUS,
+                background: LEVEL[day.level] || LEVEL[0],
+              }"
+            />
+          </div>
         </div>
       </div>
     </div>
