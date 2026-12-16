@@ -32,10 +32,10 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
-/** Fixed cell geometry — not tied to Framework fontSize. */
-const CELL_PX = 13;
-const GAP_PX = 3;
-const WEEK_GAP_PX = 3;
+/** Fixed cell geometry — sized to fit a 2-col (of 4) card width. */
+const CELL_PX = 8;
+const GAP_PX = 2;
+const WEEK_GAP_PX = 2;
 const CELL_RADIUS = '2px';
 
 const counts = computed(() => (

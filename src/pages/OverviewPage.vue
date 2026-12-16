@@ -229,8 +229,10 @@ function open(to) {
       </button>
     </div>
 
-    <div class="mt-5">
-      <ActivityHeatmap />
+    <div class="mt-5 grid gap-3 lg:grid-cols-4">
+      <div class="min-w-0 lg:col-span-2">
+        <ActivityHeatmap />
+      </div>
     </div>
   </div>
 </template>
