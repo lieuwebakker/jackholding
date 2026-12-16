@@ -133,7 +133,7 @@ function open(to) {
           Product host · sibling of i3v2-bots
         </p>
         <div class="mt-3">
-          <UnitReadinessCard dense :rows="unitReadiness" />
+          <RoleMixCard dense :distribution="roleDistribution" />
         </div>
       </button>
 
@@ -220,7 +220,7 @@ function open(to) {
         <ActivityHeatmap />
       </div>
       <div class="min-w-0 lg:col-span-2">
-        <RoleMixCard :distribution="roleDistribution" />
+        <UnitReadinessCard :rows="unitReadiness" />
       </div>
     </div>
   </div>
