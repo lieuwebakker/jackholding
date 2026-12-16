@@ -113,14 +113,16 @@ const gridMinWidth = computed(() => {
         >
           {{ activityMeta.title }}
         </h2>
-        <p
-          class="mt-1 font-semibold tabular-nums tracking-tight"
-          :style="[{ color: 'var(--jh-text)' }, titleStyle]"
-        >
-          {{ stats.total.toLocaleString() }}
-        </p>
-        <p class="mt-0.5" :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
-          {{ activityMeta.metricLabel }}
+        <p class="mt-1 flex items-baseline gap-1.5">
+          <span
+            class="font-semibold tabular-nums tracking-tight"
+            :style="[{ color: 'var(--jh-text)' }, titleStyle]"
+          >
+            {{ stats.total.toLocaleString() }}
+          </span>
+          <span :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
+            {{ activityMeta.metricLabel.toLowerCase() }}
+          </span>
         </p>
       </div>
 
