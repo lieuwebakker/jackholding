@@ -32,8 +32,8 @@ const toneClass = {
 
 const cardClass = computed(() => {
   const base =
-    'w-full cursor-pointer rounded-lg border bg-white p-4 text-left shadow-md ' +
-    'transition-all duration-200 hover:shadow-lg dark:bg-gray-800';
+    'w-full cursor-pointer rounded-lg border bg-white p-4 text-left shadow-md '
+    + 'transition-all duration-200 hover:shadow-lg dark:bg-gray-800';
   const border = props.isActive
     ? 'border-blue-600 ring-2 ring-blue-200 dark:border-blue-500 dark:ring-blue-900'
     : 'border-gray-200 dark:border-gray-700';
@@ -52,7 +52,8 @@ function rowValueClass(tone) {
     :data-table-name="tableName || undefined"
     @click="$emit('click')"
   >
-    <div class="mb-2 flex items-center justify-between">
+    <!-- items-start: trailing icon lines up with the label row (not mid value) -->
+    <div class="mb-2 flex items-start justify-between gap-2">
       <div class="min-w-0 flex-1">
         <div class="flex items-center">
           <p
@@ -61,7 +62,7 @@ function rowValueClass(tone) {
           >
             {{ label }}
           </p>
-          <div class="ml-3 flex items-center gap-1" :style="scalingStyles.iconSizeSmall">
+          <div class="ml-2 flex items-center gap-0.5" :style="scalingStyles.iconSizeTiny">
             <slot name="marks" />
           </div>
         </div>
@@ -72,7 +73,7 @@ function rowValueClass(tone) {
           {{ value }}
         </p>
       </div>
-      <div class="flex shrink-0 items-center justify-center">
+      <div class="flex shrink-0 items-center justify-center pt-0.5">
         <i :class="[icon, iconText]" :style="scalingStyles.iconSize" aria-hidden="true" />
       </div>
     </div>
