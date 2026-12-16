@@ -53,6 +53,9 @@ const monthLabelByWeek = computed(() => {
   return out;
 });
 
+/** Row labels for Sun→Sat columns (GitHub-style: Mon / Wed / Fri). */
+const weekdayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
+
 const LEVEL = [
   'var(--jh-surface-2)',
   '#bfdbfe',
@@ -148,34 +151,56 @@ function formatDay(iso) {
     </div>
 
     <!--
-      Icon grid fills the card width (flex-1 columns). Cell size is NOT tied to
-      Framework fontSize — only text chrome scales.
+      GitHub-style: fixed 10px cells × 7 weekdays. Columns spaced to fill width;
+      cell size is NOT tied to Framework fontSize.
     -->
     <div class="mt-4 w-full min-w-0">
-      <div class="mb-1 flex w-full gap-[3px]" :style="labelStyle">
-        <span
-          v-for="(label, wi) in monthLabelByWeek"
-          :key="`m-${wi}`"
-          class="min-w-0 flex-1 truncate"
-          :style="{ color: 'var(--jh-muted)' }"
-        >
-          {{ label }}
-        </span>
+      <div class="mb-1 flex w-full" :style="labelStyle">
+        <span class="w-6 shrink-0" aria-hidden="true" />
+        <div class="flex min-w-0 flex-1 justify-between">
+          <span
+            v-for="(label, wi) in monthLabelByWeek"
+            :key="`m-${wi}`"
+            class="w-[10px] truncate text-center"
+            :style="{ color: 'var(--jh-muted)', visibility: label ? 'visible' : 'hidden' }"
+          >
+            {{ label || '·' }}
+          </span>
+        </div>
       </div>
 
-      <div class="flex w-full gap-[3px]">
+      <div class="flex w-full items-start">
         <div
-          v-for="(week, wi) in weeks"
-          :key="`w-${wi}`"
-          class="flex min-w-0 flex-1 flex-col gap-[3px]"
+          class="mr-1 flex w-5 shrink-0 flex-col gap-[2px]"
+          :style="[labelStyle, { color: 'var(--jh-muted)' }]"
+          aria-hidden="true"
         >
+          <span
+            v-for="(lbl, i) in weekdayLabels"
+            :key="`wd-${i}`"
+            class="flex h-[10px] items-center leading-none"
+          >
+            {{ lbl }}
+          </span>
+        </div>
+
+        <div class="flex min-w-0 flex-1 justify-between">
           <div
-            v-for="day in week"
-            :key="day.key"
-            class="aspect-square w-full rounded-[2px]"
-            :title="cellTitle(day)"
-            :style="{ background: LEVEL[day.level] || LEVEL[0] }"
-          />
+            v-for="(week, wi) in weeks"
+            :key="`w-${wi}`"
+            class="flex flex-col gap-[2px]"
+          >
+            <div
+              v-for="day in week"
+              :key="day.key"
+              class="h-[10px] w-[10px] rounded-[2px]"
+              :title="cellTitle(day)"
+              :style="{
+                background: LEVEL[day.level] || LEVEL[0],
+                boxShadow: day.level === 0 ? 'inset 0 0 0 1px var(--jh-border)' : 'none',
+              }"
+            />
+          </div>
         </div>
       </div>
     </div>
