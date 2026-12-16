@@ -28,6 +28,19 @@ const titleStyle = computed(() => (
   styles.value?.titleFontSize || { fontSize: `${Math.max(16, Number(settingsStore.fontSize) + 4)}px` }
 ));
 
+/** User control: smaller type, ~25% wider box, ellipsis on long names. */
+const USER_SELECT_WIDTH_PX = Math.round(112 * 1.25);
+const userSelectStyle = computed(() => ({
+  fontSize: `${Math.max(10, Number(settingsStore.fontSize) - 3)}px`,
+  borderColor: 'var(--jh-border)',
+  color: 'var(--jh-text)',
+  width: `${USER_SELECT_WIDTH_PX}px`,
+  maxWidth: `${USER_SELECT_WIDTH_PX}px`,
+  textOverflow: 'ellipsis',
+  overflow: 'hidden',
+  whiteSpace: 'nowrap',
+}));
+
 /** Fixed cell geometry — sized to fit a 2-col (of 4) card width. */
 const CELL_PX = 8;
 const GAP_PX = 2;
@@ -93,7 +106,9 @@ const gridMinWidth = computed(() => {
   >
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
-        <p :style="[{ color: 'var(--jh-muted)' }, labelStyle]">{{ activityMeta.title }}</p>
+        <p :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
+          {{ activityMeta.title }} · {{ activityMeta.metricLabel.toLowerCase() }}
+        </p>
         <p
           class="mt-1 font-semibold tabular-nums tracking-tight"
           :style="[{ color: 'var(--jh-text)' }, titleStyle]"
@@ -106,11 +121,9 @@ const gridMinWidth = computed(() => {
         <span :style="{ color: 'var(--jh-muted)' }">User</span>
         <select
           v-model="selectedUserId"
-          class="rounded-lg border bg-transparent px-2 py-1 outline-none"
-          :style="[
-            bodyStyle,
-            { borderColor: 'var(--jh-border)', color: 'var(--jh-text)' },
-          ]"
+          class="rounded-lg border bg-transparent px-2.5 py-1.5 outline-none"
+          :style="userSelectStyle"
+          :title="users.find((u) => u.id === selectedUserId)?.name || ''"
         >
           <option v-for="u in users" :key="u.id" :value="u.id">
             {{ u.name }}
