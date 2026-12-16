@@ -7,7 +7,6 @@ import {
   activityCountsForUser,
   activityStats,
   buildHeatmapWeeks,
-  listActivityChannels,
   listActivityUsers,
   monthLabelsForWeeks,
 } from '../activityLog.js';
@@ -16,10 +15,7 @@ const { scalingStyles } = useScaling();
 const styles = computed(() => scalingStyles?.value ?? scalingStyles ?? {});
 
 const users = listActivityUsers();
-const channels = listActivityChannels();
-
 const selectedUserId = ref(users[0]?.id || '');
-const selectedChannel = ref('all');
 
 const labelStyle = computed(() => (
   styles.value?.smallFontSize
@@ -39,16 +35,12 @@ const WEEK_GAP_PX = 2;
 const CELL_RADIUS = '2px';
 
 const counts = computed(() => (
-  activityCountsForUser(selectedUserId.value, selectedChannel.value)
+  activityCountsForUser(selectedUserId.value, 'all')
 ));
 
 const weeks = computed(() => buildHeatmapWeeks(counts.value));
 const months = computed(() => monthLabelsForWeeks(weeks.value));
 const stats = computed(() => activityStats(counts.value));
-
-const selectedUser = computed(() => (
-  users.find((u) => u.id === selectedUserId.value) || null
-));
 
 /**
  * Lighter mid blues, same dark peak.
@@ -108,57 +100,23 @@ const gridMinWidth = computed(() => {
         >
           {{ stats.total.toLocaleString() }}
         </p>
-        <p class="mt-0.5" :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
-          {{ activityMeta.metricLabel }}
-          <span v-if="selectedUser"> · {{ selectedUser.name }}</span>
-        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <label class="inline-flex items-center gap-1.5" :style="labelStyle">
-          <span :style="{ color: 'var(--jh-muted)' }">User</span>
-          <select
-            v-model="selectedUserId"
-            class="rounded-lg border bg-transparent px-2 py-1 outline-none"
-            :style="[
-              bodyStyle,
-              { borderColor: 'var(--jh-border)', color: 'var(--jh-text)' },
-            ]"
-          >
-            <option v-for="u in users" :key="u.id" :value="u.id">
-              {{ u.name }}
-            </option>
-          </select>
-        </label>
-
-        <div
-          class="inline-flex overflow-hidden rounded-lg p-0.5"
-          :style="{ background: 'var(--jh-surface-2)' }"
-          role="group"
-          aria-label="Channel filter"
+      <label class="inline-flex items-center gap-1.5" :style="labelStyle">
+        <span :style="{ color: 'var(--jh-muted)' }">User</span>
+        <select
+          v-model="selectedUserId"
+          class="rounded-lg border bg-transparent px-2 py-1 outline-none"
+          :style="[
+            bodyStyle,
+            { borderColor: 'var(--jh-border)', color: 'var(--jh-text)' },
+          ]"
         >
-          <button
-            v-for="ch in channels"
-            :key="ch"
-            type="button"
-            class="rounded-md px-2.5 py-1 capitalize transition-colors"
-            :style="[
-              labelStyle,
-              selectedChannel === ch
-                ? {
-                    background: 'var(--jh-surface)',
-                    color: 'var(--jh-text)',
-                    fontWeight: 500,
-                    boxShadow: '0 0 0 1px var(--jh-border)',
-                  }
-                : { color: 'var(--jh-muted)' },
-            ]"
-            @click="selectedChannel = ch"
-          >
-            {{ ch }}
-          </button>
-        </div>
-      </div>
+          <option v-for="u in users" :key="u.id" :value="u.id">
+            {{ u.name }}
+          </option>
+        </select>
+      </label>
     </div>
 
     <!-- Packed weeks (small gap); fixed cell size — no font scaling. -->
@@ -231,7 +189,7 @@ const gridMinWidth = computed(() => {
       </div>
     </div>
 
-    <div class="mt-3 flex flex-wrap items-center gap-2" :style="labelStyle">
+    <div class="mt-3 flex flex-wrap items-center gap-x-1 gap-y-2" :style="labelStyle">
       <span :style="{ color: 'var(--jh-muted)' }">Less</span>
       <span
         v-for="(c, i) in LEVEL"
