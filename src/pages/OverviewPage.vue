@@ -114,9 +114,11 @@ function open(to) {
     </h1>
 
     <div class="mt-6 grid gap-3 md:grid-cols-2">
-      <section
-        class="rounded-xl border p-4"
+      <button
+        type="button"
+        class="rounded-xl border p-4 text-left transition-colors hover:border-blue-500/40"
         :style="{ borderColor: 'var(--jh-border)', background: 'var(--jh-surface)' }"
+        @click="open({ path: '/roster', query: { tab: 'native' } })"
       >
         <p :style="[{ color: 'var(--jh-muted)' }, labelStyle]">Instance</p>
         <p
@@ -128,21 +130,10 @@ function open(to) {
         <p class="mt-0.5" :style="[{ color: 'var(--jh-muted)' }, labelStyle]">
           Product host · sibling of i3v2-bots
         </p>
-        <!-- Compact unit readiness replaces the thin status progress bar. -->
         <div class="mt-3">
           <UnitReadinessCard dense />
         </div>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <button
-            type="button"
-            class="rounded-lg bg-blue-600 font-medium text-white hover:bg-blue-500"
-            :style="[buttonPadStyle, bodyStyle]"
-            @click="open('/roster')"
-          >
-            Open Roster
-          </button>
-        </div>
-      </section>
+      </button>
 
       <section
         class="rounded-xl border p-4"

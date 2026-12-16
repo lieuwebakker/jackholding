@@ -34,6 +34,11 @@ const statusDot = {
 };
 
 const barH = computed(() => (props.dense ? '4px' : '8px'));
+
+/** Dense 2-col: drop "Site " prefix to save width. */
+function shortName(name) {
+  return String(name || '').replace(/^Site\s+/i, '');
+}
 </script>
 
 <template>
@@ -56,18 +61,22 @@ const barH = computed(() => (props.dense ? '4px' : '8px'));
       </p>
     </template>
 
-    <div :class="dense ? 'space-y-1.5' : 'mt-3 space-y-2.5'">
+    <div
+      :class="dense
+        ? 'grid grid-cols-2 gap-x-3 gap-y-1.5'
+        : 'mt-3 space-y-2.5'"
+    >
       <div
         v-for="row in list"
         :key="row.id"
         class="min-w-0"
-        :class="dense ? 'flex items-center gap-2' : ''"
+        :class="dense ? 'flex items-center gap-1.5' : ''"
       >
         <div
-          class="flex items-center justify-between gap-2"
-          :class="dense ? 'w-[7.5rem] shrink-0' : 'mb-1'"
+          class="flex items-center justify-between gap-1.5"
+          :class="dense ? 'w-[4.75rem] shrink-0' : 'mb-1'"
         >
-          <div class="flex min-w-0 items-center gap-1.5">
+          <div class="flex min-w-0 items-center gap-1">
             <span
               class="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
               :class="statusDot[row.status] || statusDot.empty"
@@ -78,7 +87,7 @@ const barH = computed(() => (props.dense ? '4px' : '8px'));
               :style="[{ color: 'var(--jh-text)' }, labelStyle]"
               :title="row.name"
             >
-              {{ row.name }}
+              {{ dense ? shortName(row.name) : row.name }}
             </span>
           </div>
           <span
@@ -115,7 +124,7 @@ const barH = computed(() => (props.dense ? '4px' : '8px'));
 
         <span
           v-if="dense"
-          class="w-10 shrink-0 text-right tabular-nums"
+          class="w-9 shrink-0 text-right tabular-nums"
           :style="[{ color: 'var(--jh-muted)' }, labelStyle]"
         >
           {{ row.home }}/{{ row.target }}
