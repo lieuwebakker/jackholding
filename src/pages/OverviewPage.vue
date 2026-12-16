@@ -1,5 +1,6 @@
 <script setup>
 import { useRouter } from 'vue-router';
+import { instanceConfig } from '../instanceConfig.js';
 
 const router = useRouter();
 
@@ -56,7 +57,7 @@ function open(to) {
 <template>
   <div class="mx-auto w-full max-w-5xl px-5 py-6 md:px-7 md:py-8">
     <h1 class="text-[22px] font-semibold tracking-tight" :style="{ color: 'var(--jh-text)' }">
-      Welcome to JackHolding
+      Welcome to {{ instanceConfig.name }}
     </h1>
     <p class="mt-1.5 max-w-xl text-[13px] leading-snug" :style="{ color: 'var(--jh-muted)' }">
       Standalone roster instance — thin Vite host around panadero-roster. No Laravel shell.
@@ -69,7 +70,7 @@ function open(to) {
       >
         <p class="text-[12px]" :style="{ color: 'var(--jh-muted)' }">Instance</p>
         <p class="mt-1.5 text-[18px] font-semibold tracking-tight" :style="{ color: 'var(--jh-text)' }">
-          JackHolding
+          {{ instanceConfig.name }}
         </p>
         <p class="mt-0.5 text-[12px]" :style="{ color: 'var(--jh-muted)' }">
           Product host · sibling of i3v2-bots

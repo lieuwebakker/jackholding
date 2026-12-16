@@ -3,50 +3,35 @@ import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { settingsStore, toggleDark, setFontSize } from '../settingsStore.js';
 import { shellStore, toggleSidebarCollapsed } from '../shellStore.js';
+import { instanceConfig, createInstanceNav } from '../instanceConfig.js';
+import { applyRosterPanel } from '../rosterNav.js';
 
 const route = useRoute();
 const router = useRouter();
 
-const navGroups = [
-  {
-    id: 'main',
-    label: null,
-    items: [{ id: 'overview', label: 'Overview', icon: 'fas fa-house', to: '/' }],
-  },
-  {
-    id: 'products',
-    label: 'Products',
-    items: [{ id: 'roster', label: 'Roster', icon: 'fas fa-calendar-days', to: '/roster' }],
-  },
-  {
-    id: 'management',
-    label: 'Management',
-    items: [
-      { id: 'preferences', label: 'Preferences', icon: 'fas fa-sliders', to: '/roster', hash: 'preferences' },
-      { id: 'seeds', label: 'Seed data', icon: 'fas fa-seedling', to: '/roster', hash: 'seeds' },
-    ],
-  },
-];
-
+const navGroups = createInstanceNav(instanceConfig);
 const search = defineModel('search', { type: String, default: '' });
 
 const collapsed = computed(() => shellStore.collapsed);
 const activePath = computed(() => route.path);
-const activeHash = computed(() => (route.hash || '').replace(/^#/, ''));
+const activePanel = computed(() => String(route.query.panel || ''));
 
 function isActive(item) {
   if (item.to === '/') return activePath.value === '/';
   if (activePath.value !== item.to && !activePath.value.startsWith(`${item.to}/`)) {
     return false;
   }
-  // Hash items (Preferences / Seed data) only when that hash matches
-  if (item.hash) return activeHash.value === item.hash;
-  // Product route (Roster): active only without a management hash
-  return !activeHash.value;
+  if (item.panel) return activePanel.value === item.panel;
+  return !activePanel.value;
 }
 
 function go(item) {
-  router.push({ path: item.to, hash: item.hash ? `#${item.hash}` : '' });
+  if (item.panel) {
+    applyRosterPanel(item.panel);
+    router.push({ path: item.to, query: { panel: item.panel } });
+    return;
+  }
+  router.push({ path: item.to, query: {} });
 }
 
 function onFontInput(event) {
@@ -104,10 +89,7 @@ const fontRangePct = computed(() => {
 
     <nav class="mt-4 flex-1 space-y-4 overflow-y-auto px-2 pb-3">
       <div v-for="group in navGroups" :key="group.id">
-        <p
-          v-if="group.label && !collapsed"
-          class="jh-nav-label mb-1.5 px-3"
-        >
+        <p v-if="group.label && !collapsed" class="jh-nav-label mb-1.5 px-3">
           {{ group.label }}
         </p>
         <ul class="space-y-0.5">
@@ -133,16 +115,23 @@ const fontRangePct = computed(() => {
           </li>
         </ul>
       </div>
+    </nav>
 
+    <!-- Settings (font / theme) — bottom, every instance -->
+    <div class="mt-auto space-y-2 border-t p-2.5 pb-9" :style="{ borderColor: 'var(--jh-border)' }">
       <div v-if="!collapsed">
-        <p class="jh-nav-label mb-1.5 px-3">Customizations</p>
+        <p class="jh-nav-label mb-1.5 px-1">Settings</p>
         <div
           class="space-y-2 rounded-xl px-3 py-2.5"
           :style="{ background: 'var(--jh-surface-2)' }"
         >
           <label class="flex items-center justify-between gap-2" :style="{ color: 'var(--jh-muted)' }">
             <span class="inline-flex items-center gap-2">
-              <i class="fas fa-text-height w-4 text-center text-[12px]" :style="{ color: 'var(--jh-label)' }" aria-hidden="true" />
+              <i
+                class="fas fa-text-height w-4 text-center text-[12px]"
+                :style="{ color: 'var(--jh-label)' }"
+                aria-hidden="true"
+              />
               Font
             </span>
             <span class="tabular-nums" :style="{ color: 'var(--jh-text)' }">{{ settingsStore.fontSize }}</span>
@@ -185,27 +174,7 @@ const fontRangePct = computed(() => {
           <i :class="settingsStore.dark ? 'fas fa-sun' : 'fas fa-moon'" class="text-[12px]" />
         </button>
       </div>
-    </nav>
 
-    <div class="mt-auto space-y-2 border-t p-2.5" :style="{ borderColor: 'var(--jh-border)' }">
-      <button
-        v-if="!collapsed"
-        type="button"
-        class="w-full rounded-xl px-3 py-2.5 text-center transition-colors"
-        :style="{ background: 'var(--jh-active)', color: 'var(--jh-text)', fontWeight: 500 }"
-      >
-        Invite teammates
-      </button>
-      <button
-        type="button"
-        class="jh-nav-item flex w-full items-center rounded-xl text-left transition-colors"
-        :class="collapsed ? 'justify-center py-2.5' : 'gap-2.5 px-3 py-2'"
-        :style="{ color: 'var(--jh-muted)' }"
-        :title="collapsed ? 'My settings' : undefined"
-      >
-        <i class="fas fa-gear w-4 text-center text-[12px]" :style="{ color: 'var(--jh-label)' }" aria-hidden="true" />
-        <span v-if="!collapsed">My settings</span>
-      </button>
       <div
         class="flex items-center rounded-xl"
         :class="collapsed ? 'justify-center py-1' : 'gap-2.5 px-2 py-1.5'"
@@ -213,13 +182,17 @@ const fontRangePct = computed(() => {
         <div
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px]"
           :style="{ background: 'var(--jh-surface-2)', color: 'var(--jh-text)', fontWeight: 500 }"
-          title="JackHolding"
+          :title="instanceConfig.name"
         >
-          JH
+          {{ instanceConfig.initials }}
         </div>
         <div v-if="!collapsed" class="min-w-0">
-          <p class="truncate" :style="{ color: 'var(--jh-text)', fontWeight: 500 }">JackHolding</p>
-          <p class="truncate text-[12px]" :style="{ color: 'var(--jh-label)', fontWeight: 400 }">Roster instance</p>
+          <p class="truncate" :style="{ color: 'var(--jh-text)', fontWeight: 500 }">
+            {{ instanceConfig.name }}
+          </p>
+          <p class="truncate text-[12px]" :style="{ color: 'var(--jh-label)', fontWeight: 400 }">
+            {{ instanceConfig.productSubtitle }}
+          </p>
         </div>
       </div>
     </div>
