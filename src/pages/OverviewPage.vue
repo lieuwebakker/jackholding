@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { useScaling } from 'panadero-shared-styling';
 import { settingsStore } from '../settingsStore.js';
 import { instanceConfig } from '../instanceConfig.js';
+import ActivityHeatmap from '../components/ActivityHeatmap.vue';
 
 const router = useRouter();
 const { scalingStyles, fontSizes } = useScaling();
@@ -111,7 +112,7 @@ function open(to) {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl px-5 py-6 md:px-7 md:py-8">
+  <div class="mx-auto w-full max-w-6xl px-5 py-6 md:px-7 md:py-8">
     <h1
       class="font-semibold tracking-tight"
       :style="[{ color: 'var(--jh-text)' }, heroStyle]"
@@ -199,7 +200,7 @@ function open(to) {
       </section>
     </div>
 
-    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <button
         v-for="card in products"
         :key="card.id"
@@ -231,6 +232,10 @@ function open(to) {
           {{ card.description }}
         </p>
       </button>
+    </div>
+
+    <div class="mt-5">
+      <ActivityHeatmap />
     </div>
   </div>
 </template>
