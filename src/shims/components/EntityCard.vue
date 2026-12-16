@@ -11,7 +11,8 @@ const props = defineProps({
   value: { type: [String, Number], required: true },
   icon: { type: String, default: 'fas fa-table' },
   iconText: { type: String, default: 'text-blue-600 dark:text-blue-400' },
-  iconBg: { type: String, default: 'bg-blue-50 dark:bg-blue-900/20' },
+  /** Kept for callers; background on the trailing icon is no longer shown. */
+  iconBg: { type: String, default: '' },
   rows: { type: Array, default: () => [] },
   tableName: { type: String, default: '' },
   isActive: { type: Boolean, default: false },
@@ -60,7 +61,7 @@ function rowValueClass(tone) {
           >
             {{ label }}
           </p>
-          <div class="ml-3 flex items-center" :style="scalingStyles.iconSizeTiny">
+          <div class="ml-3 flex items-center gap-1" :style="scalingStyles.iconSizeSmall">
             <slot name="marks" />
           </div>
         </div>
@@ -71,10 +72,8 @@ function rowValueClass(tone) {
           {{ value }}
         </p>
       </div>
-      <div class="shrink-0">
-        <div :class="['flex items-center justify-center rounded-lg p-3', iconBg]">
-          <i :class="[icon, iconText]" :style="scalingStyles.iconSize" aria-hidden="true" />
-        </div>
+      <div class="flex shrink-0 items-center justify-center">
+        <i :class="[icon, iconText]" :style="scalingStyles.iconSize" aria-hidden="true" />
       </div>
     </div>
 
