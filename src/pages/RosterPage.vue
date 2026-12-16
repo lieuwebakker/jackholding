@@ -3,17 +3,16 @@ import { onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { RosterWrapper } from 'panadero-roster';
 import { settingsStore } from '../settingsStore.js';
-import { applyRosterPanel } from '../rosterNav.js';
+import { applyRosterRouteQuery } from '../rosterNav.js';
 
 const route = useRoute();
 
-function syncPanelFromRoute() {
-  const panel = route.query.panel;
-  if (panel) applyRosterPanel(String(panel));
+function syncFromRoute() {
+  applyRosterRouteQuery(route.query);
 }
 
-onMounted(syncPanelFromRoute);
-watch(() => route.query.panel, syncPanelFromRoute);
+onMounted(syncFromRoute);
+watch(() => route.query, syncFromRoute, { deep: true });
 </script>
 
 <template>

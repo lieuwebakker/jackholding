@@ -4,18 +4,18 @@ import { useRoute } from 'vue-router';
 import AppSidebar from './components/AppSidebar.vue';
 import AppFooterBar from './components/AppFooterBar.vue';
 import { usePlatformStatusLifecycle } from './platformStatus.js';
-import { applyRosterPanel } from './rosterNav.js';
+import { applyRosterRouteQuery } from './rosterNav.js';
 
 const search = ref('');
 const route = useRoute();
 usePlatformStatusLifecycle();
 
 watch(
-  () => route.query.panel,
-  (panel) => {
-    if (panel) applyRosterPanel(String(panel));
+  () => route.query,
+  (query) => {
+    if (route.path.startsWith('/roster')) applyRosterRouteQuery(query);
   },
-  { immediate: true }
+  { immediate: true, deep: true }
 );
 </script>
 

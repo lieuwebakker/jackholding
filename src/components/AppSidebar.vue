@@ -1,13 +1,15 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useScaling } from 'panadero-shared-styling';
 import { settingsStore, toggleDark, setFontSize } from '../settingsStore.js';
 import { shellStore, toggleSidebarCollapsed } from '../shellStore.js';
 import { instanceConfig, createInstanceNav } from '../instanceConfig.js';
-import { applyRosterPanel } from '../rosterNav.js';
+import { applyRosterPanel, applyRosterTab } from '../rosterNav.js';
 
 const route = useRoute();
 const router = useRouter();
+const { scalingStyles } = useScaling();
 
 const navGroups = createInstanceNav(instanceConfig);
 const search = defineModel('search', { type: String, default: '' });
@@ -15,6 +17,13 @@ const search = defineModel('search', { type: String, default: '' });
 const collapsed = computed(() => shellStore.collapsed);
 const activePath = computed(() => route.path);
 const activePanel = computed(() => String(route.query.panel || ''));
+const activeTab = computed(() => String(route.query.tab || ''));
+
+/** Scaled icons — iets groter dan body (iconSizeLarge = base+2). */
+const navIconStyle = computed(() => {
+  const s = scalingStyles?.value ?? scalingStyles;
+  return s?.iconSizeLarge || s?.iconSize || { fontSize: `${Math.max(14, Number(settingsStore.fontSize) + 2)}px` };
+});
 
 function isActive(item) {
   if (item.to === '/') return activePath.value === '/';
@@ -22,13 +31,22 @@ function isActive(item) {
     return false;
   }
   if (item.panel) return activePanel.value === item.panel;
-  return !activePanel.value;
+  if (item.tab) {
+    if (activePanel.value) return false;
+    return !activeTab.value || activeTab.value === item.tab;
+  }
+  return !activePanel.value && !activeTab.value;
 }
 
 function go(item) {
   if (item.panel) {
     applyRosterPanel(item.panel);
     router.push({ path: item.to, query: { panel: item.panel } });
+    return;
+  }
+  if (item.tab) {
+    applyRosterTab(item.tab);
+    router.push({ path: item.to, query: { tab: item.tab } });
     return;
   }
   router.push({ path: item.to, query: {} });
@@ -59,8 +77,8 @@ const fontRangePct = computed(() => {
     <div class="flex items-center gap-1.5 px-2.5 pt-3" :class="collapsed ? 'justify-center px-2' : ''">
       <label v-if="!collapsed" class="relative block min-w-0 flex-1">
         <i
-          class="fas fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px]"
-          :style="{ color: 'var(--jh-label)' }"
+          class="fas fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
+          :style="[{ color: 'var(--jh-label)' }, navIconStyle]"
         />
         <input
           v-model="search"
@@ -83,7 +101,10 @@ const fontRangePct = computed(() => {
         :aria-expanded="!collapsed"
         @click="toggleSidebarCollapsed"
       >
-        <i :class="collapsed ? 'fas fa-angles-right' : 'fas fa-angles-left'" class="text-[11px]" />
+        <i
+          :class="collapsed ? 'fas fa-angles-right' : 'fas fa-angles-left'"
+          :style="navIconStyle"
+        />
       </button>
     </div>
 
@@ -106,8 +127,11 @@ const fontRangePct = computed(() => {
               @click="go(item)"
             >
               <i
-                :class="[item.icon, 'w-4 text-center text-[12px]']"
-                :style="{ color: isActive(item) ? 'var(--jh-text)' : 'var(--jh-label)' }"
+                :class="[item.icon, 'w-5 shrink-0 text-center']"
+                :style="[
+                  navIconStyle,
+                  { color: isActive(item) ? 'var(--jh-text)' : 'var(--jh-label)' },
+                ]"
                 aria-hidden="true"
               />
               <span v-if="!collapsed" class="truncate">{{ item.label }}</span>
@@ -117,7 +141,6 @@ const fontRangePct = computed(() => {
       </div>
     </nav>
 
-    <!-- Settings (font / theme) — bottom, every instance -->
     <div class="mt-auto space-y-2 border-t p-2.5 pb-9" :style="{ borderColor: 'var(--jh-border)' }">
       <div v-if="!collapsed">
         <p class="jh-nav-label mb-1.5 px-1">Settings</p>
@@ -128,8 +151,8 @@ const fontRangePct = computed(() => {
           <label class="flex items-center justify-between gap-2" :style="{ color: 'var(--jh-muted)' }">
             <span class="inline-flex items-center gap-2">
               <i
-                class="fas fa-text-height w-4 text-center text-[12px]"
-                :style="{ color: 'var(--jh-label)' }"
+                class="fas fa-text-height w-5 shrink-0 text-center"
+                :style="[{ color: 'var(--jh-label)' }, navIconStyle]"
                 aria-hidden="true"
               />
               Font
@@ -155,8 +178,8 @@ const fontRangePct = computed(() => {
           >
             <i
               :class="settingsStore.dark ? 'fas fa-sun' : 'fas fa-moon'"
-              class="w-4 text-center text-[12px]"
-              :style="{ color: 'var(--jh-label)' }"
+              class="w-5 shrink-0 text-center"
+              :style="[{ color: 'var(--jh-label)' }, navIconStyle]"
               aria-hidden="true"
             />
             <span>{{ settingsStore.dark ? 'Light mode' : 'Dark mode' }}</span>
@@ -171,7 +194,7 @@ const fontRangePct = computed(() => {
           :title="settingsStore.dark ? 'Light mode' : 'Dark mode'"
           @click="toggleDark"
         >
-          <i :class="settingsStore.dark ? 'fas fa-sun' : 'fas fa-moon'" class="text-[12px]" />
+          <i :class="settingsStore.dark ? 'fas fa-sun' : 'fas fa-moon'" :style="navIconStyle" />
         </button>
       </div>
 

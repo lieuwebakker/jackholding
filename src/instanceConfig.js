@@ -36,6 +36,8 @@ export function createInstanceNav(config = instanceConfig) {
           label: config.productLabel || 'Roster',
           icon: config.productIcon || 'fas fa-calendar-days',
           to: productPath,
+          /** Opens panadero-roster Native tab */
+          tab: 'native',
         },
       ],
     },
