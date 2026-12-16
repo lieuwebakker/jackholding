@@ -31,15 +31,17 @@ html.dark {
   --jh-accent: #3b82f6;
 }
 
-html {
-  min-height: 100%;
-}
-
+html,
 body {
-  min-height: 100vh;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
   background: var(--jh-bg);
   color: var(--jh-text);
+}
+
+#app {
+  height: 100%;
 }
 
 /* Shell chrome: fixed 13px / regular weight — roster font slider does not affect this */

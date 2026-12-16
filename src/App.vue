@@ -21,11 +21,11 @@ watch(
 
 <template>
   <div
-    class="jh-shell flex min-h-screen pb-7"
+    class="jh-shell flex h-screen overflow-hidden pb-7"
     :style="{ background: 'var(--jh-bg)', color: 'var(--jh-text)' }"
   >
     <AppSidebar v-model:search="search" />
-    <main class="min-h-screen min-w-0 flex-1 overflow-auto">
+    <main class="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
       <router-view />
     </main>
     <AppFooterBar />

@@ -48,7 +48,7 @@ const fontRangePct = computed(() => {
 
 <template>
   <aside
-    class="jh-shell relative flex h-screen shrink-0 flex-col border-r transition-[width] duration-200 ease-out"
+    class="jh-shell sticky top-0 z-20 flex h-screen shrink-0 flex-col self-start overflow-hidden border-r transition-[width] duration-200 ease-out"
     :class="collapsed ? 'w-[64px]' : 'w-[240px]'"
     :style="{
       background: 'var(--jh-sidebar)',
