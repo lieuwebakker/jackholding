@@ -4,47 +4,48 @@ import { instanceConfig } from '../instanceConfig.js';
 
 const router = useRouter();
 
+/** Regular (outline) icons — thin lines, no solid fill. */
 const products = [
   {
     id: 'roster',
     title: 'Roster',
     description: 'Role ↔ Crew ↔ Unit planning — Native timeline, seeds, Preferences.',
-    icon: 'fas fa-calendar-days',
+    icon: 'far fa-calendar-days',
     to: '/roster',
   },
   {
     id: 'features',
     title: 'Features board',
     description: 'Module info, data layer, workflow and tickets inside Roster.',
-    icon: 'fas fa-circle-info',
+    icon: 'far fa-circle-info',
     to: '/roster',
   },
   {
     id: 'native',
     title: 'Native timeline',
     description: 'Vue timeline lanes and bars — same chrome as Features roster.',
-    icon: 'fas fa-table-columns',
+    icon: 'far fa-window-maximize',
     to: '/roster',
   },
   {
     id: 'dashboard',
     title: 'Dashboard',
     description: 'KPIs for units, roles, persons and planned hours.',
-    icon: 'fas fa-gauge',
+    icon: 'far fa-chart-bar',
     to: '/roster',
   },
   {
     id: 'persist',
     title: 'Browser / folder',
     description: 'localStorage keys + optional Chrome/Edge folder sync.',
-    icon: 'fas fa-hard-drive',
+    icon: 'far fa-hard-drive',
     to: '/roster',
   },
   {
     id: 'packages',
     title: 'Packages',
     description: 'panadero-roster + shared styling / components / datatable.',
-    icon: 'fas fa-cubes',
+    icon: 'far fa-cube',
     to: '/roster',
   },
 ];
@@ -101,7 +102,7 @@ function open(to) {
           panadero-roster
         </p>
         <p class="mt-0.5 text-[12px]" :style="{ color: 'var(--jh-muted)' }">
-          v0.5.103 · memory + localStorage · optional folder
+          v0.5.109 · memory + localStorage · optional folder
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
           <a
@@ -135,14 +136,14 @@ function open(to) {
         @click="open(card.to)"
       >
         <div class="flex items-start justify-between gap-2">
-          <span
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[13px]"
-            :style="{ background: 'var(--jh-surface-2)', color: 'var(--jh-text)' }"
-          >
-            <i :class="card.icon" aria-hidden="true" />
-          </span>
           <i
-            class="fas fa-arrow-up-right-from-square text-[11px] opacity-0 transition-opacity group-hover:opacity-70"
+            :class="card.icon"
+            class="text-[15px] leading-none"
+            :style="{ color: 'var(--jh-text)', fontWeight: 300 }"
+            aria-hidden="true"
+          />
+          <i
+            class="far fa-arrow-up-right-from-square text-[11px] opacity-0 transition-opacity group-hover:opacity-70"
             :style="{ color: 'var(--jh-muted)' }"
             aria-hidden="true"
           />
