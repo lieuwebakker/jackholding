@@ -2,10 +2,9 @@
 import { computed } from 'vue';
 import { useScaling } from 'panadero-shared-styling';
 import { settingsStore } from '../settingsStore.js';
-import { roleMixDistribution } from '../data/overviewDashboard.js';
-
 const props = defineProps({
-  distribution: { type: Array, default: null },
+  /** Live rows from useOverviewDashboard → roleDistribution. */
+  distribution: { type: Array, default: () => [] },
 });
 
 const { scalingStyles } = useScaling();
@@ -21,9 +20,7 @@ const titleStyle = computed(() => (
 ));
 
 const list = computed(() => (
-  Array.isArray(props.distribution) && props.distribution.length
-    ? props.distribution
-    : roleMixDistribution
+  Array.isArray(props.distribution) ? props.distribution : []
 ));
 
 const total = computed(() => (
@@ -47,7 +44,14 @@ const total = computed(() => (
     </p>
 
     <div class="mt-3 space-y-3">
+      <p
+        v-if="!list.length"
+        :style="[{ color: 'var(--jh-muted)' }, labelStyle]"
+      >
+        No persons with roles yet.
+      </p>
       <div
+        v-else
         class="flex h-3 overflow-hidden rounded-lg"
         :style="{ background: 'var(--jh-surface-2)' }"
       >
@@ -63,7 +67,7 @@ const total = computed(() => (
         />
       </div>
 
-      <div class="space-y-1.5">
+      <div v-if="list.length" class="space-y-1.5">
         <div
           v-for="item in list"
           :key="`leg-${item.name}`"

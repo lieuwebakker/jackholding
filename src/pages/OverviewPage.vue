@@ -7,9 +7,11 @@ import { instanceConfig } from '../instanceConfig.js';
 import ActivityHeatmap from '../components/ActivityHeatmap.vue';
 import UnitReadinessCard from '../components/UnitReadinessCard.vue';
 import RoleMixCard from '../components/RoleMixCard.vue';
+import { useOverviewDashboard } from '../composables/useOverviewDashboard.js';
 
 const router = useRouter();
 const { scalingStyles, fontSizes } = useScaling();
+const { unitReadiness, roleDistribution } = useOverviewDashboard();
 
 const styles = computed(() => scalingStyles?.value ?? scalingStyles ?? {});
 const fonts = computed(() => fontSizes?.value ?? fontSizes ?? {});
@@ -131,7 +133,7 @@ function open(to) {
           Product host · sibling of i3v2-bots
         </p>
         <div class="mt-3">
-          <UnitReadinessCard dense />
+          <UnitReadinessCard dense :rows="unitReadiness" />
         </div>
       </button>
 
@@ -218,7 +220,7 @@ function open(to) {
         <ActivityHeatmap />
       </div>
       <div class="min-w-0 lg:col-span-2">
-        <RoleMixCard />
+        <RoleMixCard :distribution="roleDistribution" />
       </div>
     </div>
   </div>

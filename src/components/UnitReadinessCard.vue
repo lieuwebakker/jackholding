@@ -2,12 +2,11 @@
 import { computed } from 'vue';
 import { useScaling } from 'panadero-shared-styling';
 import { settingsStore } from '../settingsStore.js';
-import { unitReadinessRows } from '../data/overviewDashboard.js';
-
 /** Dense = inline rows for Instance card (replaces thin status bar). */
 const props = defineProps({
   dense: { type: Boolean, default: false },
-  rows: { type: Array, default: null },
+  /** Live rows from useOverviewDashboard → unitReadiness. */
+  rows: { type: Array, default: () => [] },
 });
 
 const { scalingStyles } = useScaling();
@@ -22,9 +21,7 @@ const titleStyle = computed(() => (
   || { fontSize: `${Math.max(12, Number(settingsStore.fontSize) + 1)}px` }
 ));
 
-const list = computed(() => (
-  Array.isArray(props.rows) && props.rows.length ? props.rows : unitReadinessRows
-));
+const list = computed(() => (Array.isArray(props.rows) ? props.rows : []));
 
 const statusDot = {
   strong: 'bg-emerald-500',
@@ -61,7 +58,15 @@ function shortName(name) {
       </p>
     </template>
 
+    <p
+      v-if="!list.length"
+      :style="[{ color: 'var(--jh-muted)' }, labelStyle]"
+    >
+      No units yet.
+    </p>
+
     <div
+      v-else
       :class="dense
         ? 'grid grid-cols-2 gap-x-3 gap-y-1.5'
         : 'mt-3 space-y-2.5'"
