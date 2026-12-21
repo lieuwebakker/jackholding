@@ -108,6 +108,10 @@ export default defineConfig({
       '@/utils/validators': resolve(root, 'src/shims/utils/validators.js'),
       'panadero-roster': resolvePackageEntry('panadero-roster', 'index.js'),
       'jh-roster-data': resolve(packages, 'panadero-roster/src/composables/useRosterData.js'),
+      'jh-roster-dashboard-views': resolve(
+        packages,
+        'panadero-roster/src/composables/useRosterDashboardViews.js',
+      ),
       'panadero-shared-components-pkg': resolvePackageEntry('panadero-shared-components', 'index.js'),
       'panadero-shared-components': resolve(root, 'src/shims/panadero-shared-components.js'),
       'panadero-shared-styling': resolvePackageEntry('panadero-shared-styling', 'index.js'),

@@ -95,21 +95,18 @@ checkout_branch() {
     fi
 
     echo "→ [$label] checkout $branch"
+    if ! git ls-remote --exit-code --heads "$REMOTE" "$branch" >/dev/null 2>&1; then
+      echo "[$label] Branch not on $REMOTE (merged/deleted?): $branch" >&2
+      echo "  Update .local-branch / .local-packages-branch, or pass a branch:" >&2
+      echo "    npm run local -- cursor/your-branch-5cea" >&2
+      exit 1
+    fi
+    git fetch "$REMOTE" "$branch"
     if git show-ref --verify --quiet "refs/heads/$branch"; then
       git checkout "$branch"
       git pull --ff-only "$REMOTE" "$branch"
-    elif git show-ref --verify --quiet "refs/remotes/$REMOTE/$branch"; then
-      git checkout -B "$branch" "$REMOTE/$branch"
     else
-      if git ls-remote --exit-code --heads "$REMOTE" "$branch" >/dev/null 2>&1; then
-        git fetch "$REMOTE" "$branch"
-        git checkout -B "$branch" "$REMOTE/$branch"
-      else
-        echo "[$label] Branch not found on $REMOTE: $branch" >&2
-        echo "  cwd: $dir" >&2
-        echo "  try:  cd $dir && git fetch origin && git branch -r | grep $branch" >&2
-        exit 1
-      fi
+      git checkout -B "$branch" "$REMOTE/$branch"
     fi
   )
 }
